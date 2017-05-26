@@ -1,7 +1,7 @@
 This is a brief overview of development workflow.
 
 Currently we have three *multi-authored* branches: 'master', 'dataflow-with-document-content', 'pyDKB'.
-By historical reasons 'dataflow-with-document-content' is works like 'master' for now -- the main development process takes place there.
+By historical reasons 'dataflow-with-document-content' is working like 'master' for now -- the main development process takes place there.
 
 To introduce some changes to the multi-authored branch:
 1. Create a separate branch from the goal branch (in a fork repository or in the original one).

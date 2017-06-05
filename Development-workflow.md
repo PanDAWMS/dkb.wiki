@@ -14,7 +14,7 @@ To introduce some changes to the multi-authored branch:
     * **`git status`** to see files staged for the commit, changed ones, etc
     * **`git diff --staged`** -- to see the changes, staged for the commit
     * **`git diff`** -- to see the changes, left unstaged
-    * **`git add --patch <file>`** -- to stage only a part of changes, introduced in the <file>
+    * **`git add --patch <file>`** -- to stage only a part of changes, introduced in the file
     * **`git commit`** shows the list of added/removed/modified files staged for the commit and another list for unstaged ones (as a comment in the editor opened to write the log message)
 1. Review the development history every time before push:
     * **`git --log`** - to see the history

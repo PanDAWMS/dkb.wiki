@@ -17,7 +17,7 @@ To introduce some changes to the multi-authored branch:
     * **`git add --patch <file>`** -- to stage only a part of changes, introduced in the file
     * **`git commit`** shows the list of added/removed/modified files staged for the commit and another list for unstaged ones (as a comment in the editor opened to write the log message)
 1. Review the development history every time before push:
-    * **`git --log`** - to see the history
+    * **`git log`** - to see the history
     * **`git rebase -i <commit>`** - to (locally) rewrite the history the way you like (reorder, join, split or delete commits)
 1. Push your changes to the remote branch (created in **Item 1**).
 1. When all the changes are done, create a pull request for the branch you want to introduce the changes to.  

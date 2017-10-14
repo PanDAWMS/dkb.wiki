@@ -1,3 +1,3 @@
 Welcome to DKB wiki!
 
-DKB -- Data Knowledge Base -- is a virtual integration and organization of metadata for HENP experiments.
+DKB&nbsp;&mdash; Data Knowledge Base&nbsp;&mdash; is a virtual integration and organization of metadata for HENP experiments.

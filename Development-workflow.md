@@ -1,7 +1,6 @@
 This is a brief overview of development workflow.
 
-Currently we have three *multi-authored* branches: 'master', 'dataflow-with-document-content', 'pyDKB'.
-By historical reasons 'dataflow-with-document-content' is working like 'master' for now -- the main development process takes place there.
+Currently we have two long-living *multi-authored* branches: 'master' and 'pyDKB'.
 
 To introduce some changes to the multi-authored branch:
 1. Create a separate branch from the goal branch (in a fork repository or in the original one).
@@ -9,7 +8,7 @@ To introduce some changes to the multi-authored branch:
 *Keep in mind:*
     * one commit for one logical change (say, typo fix or indent change, new functionality or refactoring, ...)
     * log message should be clear and understood: 50/72 rule (commit summary + more detailed description, if necessary)
-    * all the commits should be related to one general idea (so don't put "Stage XX: bug fix", "Stage YY: new functionality" and "README: typo fix" commits to one branch, even if the Stage XX bug was detected during Stage YY development, and at the same time you accidentaly ran into the typo)
+    * all the commits should be related to one general idea (so don't put "Stage XX: bug fix", "Stage YY: new functionality" and "README: typo fix" commits to one branch, even if the Stage XX bug was detected during Stage YY development, and at the same time you accidentally ran into the typo)
 1. Review changes before every commit:
     * **`git status`** to see files staged for the commit, changed ones, etc
     * **`git diff --staged`** -- to see the changes, staged for the commit

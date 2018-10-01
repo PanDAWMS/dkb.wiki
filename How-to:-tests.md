@@ -2,7 +2,7 @@
 
 This guide's aim is to provide instructions and clarifications regarding making and using tests for DKB. Therefore, it is presumed that general questions, such as "What is testing?" or "Why do we need to make tests?", are already answered. See "Further reading" section if some of them are not.
 
-For now, DKB uses standard unittest module for testing.
+For now, DKB uses standard unittest module for Python testing.
 
 ## Running tests
 
@@ -12,7 +12,7 @@ Difference between this guide and actual requirements: TO DO.
 
 ## Directory structure
 
-Each stage should have a directory called `tests`. In there, test files' names should mirror the code file names. For example, if a stage consists of two scripts called `stage123.py` and `utils.py`, the test files should be called `test_stage123.py` and `test_utils.py`.
+Each stage should have a directory called `tests`. Test files' names in this directory should mirror the code files' names. For example, if a stage consists of two scripts called `stage123.py` and `utils.py`, the test files should be called `test_stage123.py` and `test_utils.py`.
 
 Stage-level tests file: TO DO.
 
@@ -20,11 +20,11 @@ pyDKB structure: TO DO.
 
 ## Writing tests
 
-Apart from imports and other things, a test file should include two constructions: tests cases and test suite setup.
+Apart from imports and other standard things, a test file should include two constructions: tests cases and test suite setup.
 
 ### Test case
 
-A test case is a subclass of `unittest.Testcase` which contains test methods and optional utility methods `setUp()` and `tearDown()`. A test method's name must start with "test" (to be found with `discover`) and be as informative as possible (it won't be called by hand too often, but will be displayed when something goes wrong). A test method's goal is to ensure that either something is correct:
+A test case must be a subclass of `unittest.Testcase` and should contain test methods and optional utility methods `setUp()` and `tearDown()`. A test method's name must start with "test" (to be found with `discover`) and be as informative as possible (it won't be called by hand too often, but will be displayed when something goes wrong). A test method's goal is to ensure that either something is correct:
 
     def test_sum(self):
         s = my_func_sum(2, 2)
@@ -80,7 +80,7 @@ Test suite is used to make tests `discover`-able. It can be more or less copypas
             suite.addTest(loader.loadTestsFromTestCase(case))
         return suite
 
-Where test_cases should be adjusted according to names of cases.
+Where `test_cases` should be adjusted according to names of cases.
 
 ## Further reading
 

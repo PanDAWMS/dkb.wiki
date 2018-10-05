@@ -4,11 +4,19 @@ This guide's aim is to provide instructions and clarifications regarding making 
 
 For now, DKB uses standard unittest module for Python testing.
 
+It should be noted that working with DKB tests means adhering to rules of two sets:
+
+1. Unittest module's guidelines and requirements.
+2. DKB's own decisions regarding tests.
+
+This guide is describing the second set of rules which is more strict than the first one. For example, unittest
+states that files with tests can be discovered as long as their names follow a pattern which is 'test*.py' by default
+(but can be changed), while it was decided that DKB's test files' names should start with "test_" and must correlate with code files' names. The first set of rules can be found in unittest's documentation.
+
 ## Running tests
 
-Each module should be tested in a similar way – running `python -m unittest discover` command from the module directory. Possibility of doing so relies on meeting some requirements regarding names and other things.
-
-Difference between this guide and actual requirements: TO DO.
+Each module should be tested in a similar way – running `python -m unittest discover` command from the module directory. Possibility of doing so relies on meeting some requirements regarding names and other things. It should be noted that this
+guide is not reflecting the unittest's requirements
 
 ## Directory structure
 

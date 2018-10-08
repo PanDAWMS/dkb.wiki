@@ -22,7 +22,9 @@ guide is not reflecting the unittest's requirements
 
 Each stage should have a directory called `tests`. Test files' names in this directory should mirror the code files' names. For example, if a stage consists of two scripts called `stage123.py` and `utils.py`, the test files should be called `test_stage123.py` and `test_utils.py`.
 
-Stage-level tests file: TO DO.
+In the future it is also planned to make stage-level tests - tests which ensure the correct implementation of the whole
+stage. These tests should be provided with sample input and output data, and should check the stage's ability to correctly
+obtain the latter by processing the former. How exactly these tests and data should be named and handled is yet to be decided - this guide will be updated accordingly.
 
 pyDKB structure: TO DO.
 

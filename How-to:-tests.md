@@ -92,6 +92,62 @@ Test suite is used to make tests `discover`-able. It can be more or less copypas
 
 Where `test_cases` should be adjusted according to names of cases.
 
+### Adding tests in a cycle
+
+Sometimes it is necessary to make a large amount of similar tests in such way that setUp() and tearDown() will not
+be of much use. Let's take a look at the following simple function:
+
+    def sum_function(a, b):
+        return a + b
+
+If we, for some reason, need to test this function on a large set of data, writing the tests by hand will be ineffective:
+
+    class sum_functionTestCase(unittest.TestCase):
+        def test_one_plus_one_equals_two(self):
+            self.assertEqual(sum_function(1, 1), 2)
+        def test_two_plus_two_equals_four(self):
+            self.assertEqual(sum_function(2, 2), 4)
+    ...
+
+Apart from the effort spent on writing or copy-pasting pretty much the same thing, another problem is the fact that if
+we change the set of data, we also have to remember about these tests and change them as well.
+
+It is possible to define class methods in a cycle in Python, which can be used to simplify our task:
+
+    class sum_functionTestCase(unittest.TestCase): pass
+
+
+    test_data = [
+            (1, 1, 2),
+            (2, 2, 4),
+            (3, 5, 8),
+        ]
+
+
+    def add_sum_test(a, b, s):
+        def f(self):
+            self.assertEqual(sum_function(a, b), s)
+        setattr(sum_functionTestCase, 'test_%d_plus_%d_equals_%d' % (a, b, s), f)
+
+
+    for (a, b, s) in test_data:
+        add_sum_test(a, b, s)
+
+    ...
+
+The result is:
+
+    test_1_plus_1_equals_2 (tests.test_code.sum_functionTestCase) ... ok
+    test_2_plus_2_equals_4 (tests.test_code.sum_functionTestCase) ... ok
+    test_3_plus_5_equals_8 (tests.test_code.sum_functionTestCase) ... ok
+
+    ----------------------------------------------------------------------
+    Ran 3 tests in 0.004s
+
+    OK
+
+Stage 016 in `sample_tests` branch contains another example of using this mechanism.
+
 ## Further reading
 
 https://docs.python-guide.org/writing/tests

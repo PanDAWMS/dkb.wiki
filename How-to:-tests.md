@@ -156,4 +156,4 @@ https://docs.python.org/2/library/unittest.html
 
 ## Examples
 
-Code in `sample_tests` branch - note that it wasn't updated to fit this guide to a letter yet (for example, test structure does not reflect the code structure). However, it can still be used as a working demonstration of DKB testing.
+Code in `sample_tests` branch - note that it wasn't updated to fit this guide to the letter yet (for example, test structure does not reflect the code structure). However, it can still be used as a working demonstration of DKB testing.

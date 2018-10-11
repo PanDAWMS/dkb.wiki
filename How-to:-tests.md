@@ -66,11 +66,11 @@ Such structure means that the `data` definition must be written twice (or copied
     def tearDown(self):
         self.data = None
     def test1(self):
-        r1 = some_function(self.data)
-        self.assertEqual(r1, r2)
+        r = some_function(self.data)
+        self.assertEqual(r, desirable_result)
     def test2(self):
-        r1 = some_other_function(self.data)
-        self.assertEqual(r1, r2)
+        r = some_other_function(self.data)
+        self.assertEqual(r, other_desirable_result)
 
 Note the "cleanup" of used `self.data` in `tearDown()`.
 

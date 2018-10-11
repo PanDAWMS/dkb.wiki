@@ -15,8 +15,8 @@ states that files with tests can be discovered as long as their names follow a p
 
 ## Running tests
 
-Each module should be tested in a similar way – running `python -m unittest discover` command from the module directory. Possibility of doing so relies on meeting some requirements regarding names and other things. It should be noted that this
-guide is not reflecting the unittest's requirements
+Each module should be tested in a similar way – running `python -m unittest discover` command from the module directory. Possibility of doing so relies on meeting some requirements regarding names and other things - following this guide's
+rules should be sufficient to make discover work properly.
 
 ## Directory structure
 

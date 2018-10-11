@@ -52,12 +52,12 @@ Sometimes several tests are performing identical actions before/after doing some
 
     def test1(self):
         data = {… very complex combination of variables …}
-        r1 = some_function(data)
-        self.assertEqual(r1, r2)
+        r = some_function(data)
+        self.assertEqual(r, desirable_result)
     def test2(self):
         data = {… same data as above …}
-        r1 = some_other_function(data)
-        self.assertEqual(r1, r2)
+        r = some_other_function(data)
+        self.assertEqual(r, other_desirable_result)
 
 Such structure means that the `data` definition must be written twice (or copied) and both instances must be updated when the change occurs. This can be simplified by `setUp()` method which is executed before every test. In a similar way, `tearDown()` method runs after every test. Using these methods, the code above can be rewritten:
 

@@ -30,7 +30,7 @@ pyDKB structure: TO DO.
 
 ## Writing tests
 
-Apart from imports and other standard things, a test file should include two constructions: tests cases and test suite setup.
+Apart from imports and other standard things, a test file should include two constructions: test cases and test suite setup.
 
 ### Test case
 

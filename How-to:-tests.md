@@ -20,7 +20,7 @@ rules should be sufficient to make discover work properly.
 
 ## Directory structure
 
-Each stage should have a directory called `tests`. Test files' names in this directory should mirror the code files' names. For example, if a stage consists of two scripts called `stage123.py` and `utils.py`, the test files should be called `test_stage123.py` and `test_utils.py`.
+Each stage should have a directory called `tests`. Test files' names in this directory should mirror the code files' names. For example, if a stage consists of two scripts called `stage123.py` and `utils.py`, the test files should be called `test_stage123.py` and `test_utils.py`. Apart from the test files, the directory must also have an `__init__.py` file (empty one will do), because the tests will not be detected otherwise.
 
 In the future it is also planned to make stage-level tests - tests which ensure the correct implementation of the whole
 stage. These tests should be provided with sample input and output data, and should check the stage's ability to correctly

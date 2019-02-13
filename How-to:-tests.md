@@ -26,7 +26,7 @@ In the future it is also planned to make stage-level tests – tests which ensur
 stage. These tests should be provided with sample input and output data, and should check the stage's ability to correctly
 obtain the latter by processing the former. How exactly these tests and data should be named and handled is yet to be decided – this guide will be updated accordingly.
 
-pyDKB is a special case. Planned layout of pyDKB directories is as following:
+pyDKB is a special case. Planned layout of pyDKB directories is as follows:
 
     Utils/Dataflow/
             |-- pyDKB/

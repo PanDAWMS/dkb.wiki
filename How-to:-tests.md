@@ -15,16 +15,16 @@ states that files with tests can be discovered as long as their names follow a p
 
 ## Running tests
 
-Each module should be tested in a similar way – running `python -m unittest discover` command from the module directory. Possibility of doing so relies on meeting some requirements regarding names and other things - following this guide's
+Each module should be tested in a similar way – running `python -m unittest discover` command from the module directory. Possibility of doing so relies on meeting some requirements regarding names and other things – following this guide's
 rules should be sufficient to make discover work properly.
 
 ## Directory structure
 
 Each stage should have a directory called `tests`. Test files' names in this directory should mirror the code files' names. For example, if a stage consists of two scripts called `stage123.py` and `utils.py`, the test files should be called `test_stage123.py` and `test_utils.py`. Apart from the test files, the directory must also have an `__init__.py` file (empty one will do), because the tests will not be detected otherwise.
 
-In the future it is also planned to make stage-level tests - tests which ensure the correct implementation of the whole
+In the future it is also planned to make stage-level tests – tests which ensure the correct implementation of the whole
 stage. These tests should be provided with sample input and output data, and should check the stage's ability to correctly
-obtain the latter by processing the former. How exactly these tests and data should be named and handled is yet to be decided - this guide will be updated accordingly.
+obtain the latter by processing the former. How exactly these tests and data should be named and handled is yet to be decided – this guide will be updated accordingly.
 
 pyDKB is a special case. Planned layout of pyDKB directories is as following:
 
@@ -166,4 +166,4 @@ https://docs.python.org/2/library/unittest.html
 
 ## Examples
 
-Code in `sample_tests` branch - note that it wasn't updated to fit this guide to the letter yet (for example, test structure does not reflect the code structure). However, it can still be used as a working demonstration of DKB testing.
+Code in `sample_tests` branch – note that it wasn't updated to fit this guide to the letter yet (for example, test structure does not reflect the code structure). However, it can still be used as a working demonstration of DKB testing.

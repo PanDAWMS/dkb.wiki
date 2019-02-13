@@ -1,6 +1,6 @@
 # Testing the code
 
-This guide's aim is to provide instructions and clarifications regarding making and using tests for DKB. Therefore, it is presumed that general questions, such as "What is testing?" or "Why do we need to make tests?", are already answered. See "Further reading" section if some of them are not.
+This guide's aim is to provide instructions and clarifications regarding making and using tests for DKB. Therefore, it is presumed that general questions, such as "What is testing?" or "Why do we need to make tests?", are already answered. See [Further reading](https://github.com/PanDAWMS/dkb/wiki/How-to:-tests#further-reading) if some of them are not.
 
 For now, DKB uses standard unittest module for Python testing.
 

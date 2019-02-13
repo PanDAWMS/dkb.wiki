@@ -11,7 +11,7 @@ It should be noted that working with DKB tests means adhering to rules of two se
 
 This guide is describing the second set of rules which is more strict than the first one. For example, unittest
 states that files with tests can be discovered as long as their names follow a pattern which is 'test*.py' by default
-(but can be changed), while it was decided that DKB's test files' names should start with "test_" and must correlate with code files' names. The first set of rules can be found in unittest's documentation.
+(but can be changed), while it was decided that DKB's test files' names should start with "test_" and must correlate with code files' names. The first set of rules can be found in unittest's [documentation](https://docs.python.org/2/library/unittest.html).
 
 ## Running tests
 

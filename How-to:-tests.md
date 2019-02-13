@@ -44,7 +44,7 @@ Apart from imports and other standard things, a test file should include two con
 
 ### Test case
 
-A test case must be a subclass of `unittest.Testcase` and should contain test methods and optional utility methods `setUp()` and `tearDown()`. A test method's name must start with "test" (to be found with `discover`) and be as informative as possible (it won't be called by hand too often, but will be displayed when something goes wrong). A test method's goal is to ensure that either something is correct:
+A test case must be a subclass of `unittest.TestCase` and should contain test methods and optional utility methods `setUp()` and `tearDown()`. A test method's name must start with "test" (to be found with `discover`) and be as informative as possible (it won't be called by hand too often, but will be displayed when something goes wrong). A test method's goal is to ensure that either something is correct:
 
     def test_sum(self):
         s = my_func_sum(2, 2)

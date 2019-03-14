@@ -1,6 +1,9 @@
 This is a brief overview of development workflow.
 
-Currently we have two long-living *multi-authored* branches: 'master' and 'pyDKB'.
+Currently we have three long-living and (possibly) *multi-authored* branches:
+* 'master';
+* 'pyDKB';
+* 'api'.
 
 To introduce some changes to the multi-authored branch:
 1. Create a separate branch from the goal branch (in a fork repository or in the original one).

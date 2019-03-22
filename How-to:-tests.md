@@ -44,7 +44,7 @@ Apart from imports and other standard things, a test file should include two con
 
 ### Test case
 
-A test case must be a subclass of `unittest.TestCase` and should contain test methods and optional utility methods `setUp()` and `tearDown()`. A test method's name must start with "test" (to be found with `discover`) and be as informative as possible (it won't be called by hand too often, but will be displayed when something goes wrong). A test method's goal is to ensure that either something is correct:
+A test case must be a subclass of [unittest.TestCase](https://docs.python.org/2/library/unittest.html#unittest.TestCase) and should contain test methods and optional utility methods [setUp()](https://docs.python.org/2/library/unittest.html#unittest.TestCase.setUp) and [tearDown()](https://docs.python.org/2/library/unittest.html#unittest.TestCase.tearDown). A test method's name must start with "test" (to be found with `discover`) and be as informative as possible (it won't be called by hand too often, but will be displayed when something goes wrong). A test method's goal is to ensure that either something is correct:
 
     def test_sum(self):
         s = my_func_sum(2, 2)
@@ -56,7 +56,7 @@ or an exception is raised:
         with self.assertRaises(ZeroDivisionError):
             a = b / 0
 
-See `unittest` documentation for a complete list of `assert` functions.
+See unittest's [documentation](https://docs.python.org/2/library/unittest.html) for a [basic list](https://docs.python.org/2/library/unittest.html#assert-methods) of `assert` functions as well as several additional ones.
 
 Sometimes several tests are performing identical actions before/after doing something. Consider the following code:
 

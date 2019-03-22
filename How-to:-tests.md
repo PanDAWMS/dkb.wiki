@@ -86,7 +86,7 @@ Note the "cleanup" of used `self.data` in `tearDown()`.
 
 ### Test suite setup
 
-Test suite is used to make tests `discover`-able. It can be more or less copypasted from existing tests:
+[Test suite](https://docs.python.org/2/library/unittest.html#unittest.TestSuite) is used to make tests `discover`-able. It can be more or less copypasted from existing tests:
 
     test_cases = (
         MyFirstTestCase,

@@ -69,7 +69,7 @@ Sometimes several tests are performing identical actions before/after doing some
         r = some_other_function(data)
         self.assertEqual(r, other_desirable_result)
 
-Such structure means that the `data` definition must be written twice (or copied) and both instances must be updated when the change occurs. This can be simplified by `setUp()` method which is executed before every test. In a similar way, `tearDown()` method runs after every test. Using these methods, the code above can be rewritten:
+Such structure means that the `data` definition must be written twice (or copied) and both instances must be updated when a change occurs. This can be simplified by `setUp()` method which is executed before every test. In a similar way, `tearDown()` method runs after every test. Using these methods, the code above can be rewritten:
 
     def setUp(self):
         self.data = {… very complex combination of variables …}

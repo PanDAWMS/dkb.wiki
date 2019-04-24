@@ -54,7 +54,7 @@ or an exception is raised:
 
     def test_divide_by_zero(self):
         with self.assertRaises(ZeroDivisionError):
-            a = b / 0
+            a = 1 / 0
 
 See unittest's [documentation](https://docs.python.org/2/library/unittest.html) for a [basic list](https://docs.python.org/2/library/unittest.html#assert-methods) of `assert` functions as well as several additional ones.
 

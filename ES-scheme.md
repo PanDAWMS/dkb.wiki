@@ -4,7 +4,7 @@ Currently, DKB uses [elasticsearch](https://www.elastic.co/elasticsearch) as a f
 
 Columns:
 * Field name
-* Source from which system the information is retrieved
+* Source from which system the information is retrieved (derivative means that it is not present in any source and is constructed from other fields)
 * Stages that acquire or change the field
 * Comment
 * Value - how the field is calculated
@@ -17,18 +17,18 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |---|---|---|---|---|
 |architecture|Oracle|009|
 |campaign|Oracle|009|
-|chain_data|Oracle|009|List of ids of all tasks in a chain that ends with this task|
+|chain_data|Oracle|009, 017|List of ids of all tasks in a chain that ends with this task|
 |core_count|Oracle|009|
 |ctag|Oracle|009|
 |description|Oracle|009|
 |end_time|Oracle|009|
 |energy_gev|Oracle|009|
 |geometry_version|Oracle|009|
-|hashtag_list|Oracle|009|
+|hashtag_list|Oracle|009, 017||String is lowercased and split into a list|
 |n_events_per_job|Oracle|009|
 |n_files_per_job|Oracle|009|
 |n_files_to_be_used|Oracle|009|
-|output_formats|Oracle|009|
+|output_formats|Oracle|009, 017||String is split into a list|
 |phys_group|Oracle|009|
 |pr_id|Oracle|009|
 |primary_input|Oracle|009|
@@ -59,6 +59,9 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |toths06|Chicago ES|025|
 |toths06_failed|Chicago ES|025|
 |toths06_finished|Chicago ES|025|
+|chain_id|Derivative|017|id of a chain's root|
+|input_events|Derivative|017|
+|phys_category|Derivative|017||Is determined by hashtag_list and taskname|
 
 ## Output datasets
 

@@ -9,5 +9,5 @@ Table of contents
 
 1. [[Development workflow]] -- basic information for developers
 1. [[How to: tests]] -- information about unit test development
-1. [[Issues page]] -- information about [Issues](https://github.com/PanDAWMS/dkb/issues) section
+1. [[Issues page]] -- information about [Issues](https://github.com/PanDAWMS/dkb/issues) section (page is no longer actively used, information may be outdated)
 1. [[API|DKB REST API]] -- information about REST API development 

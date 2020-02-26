@@ -1,6 +1,6 @@
 ## Overview
 
-Currently, DKB uses [elasticsearch](https://www.elastic.co/elasticsearch) as a final storage, mapping can be found in [here](../../../dkb/blob/master/Utils/Elasticsearch/mapping/tasks.mapping). A single index (name?) stores 2 types of documents: `task` and `output_dataset`. The following tables lists fields of the documents.
+Currently, DKB uses [elasticsearch](https://www.elastic.co/elasticsearch) as a final storage, mapping can be found in [here](../../../dkb/blob/master/Utils/Elasticsearch/mapping/tasks.mapping). A single index (name?) stores 2 types of documents: `task` and `output_dataset`. The following tables list fields of the documents.
 
 Columns:
 * Field name

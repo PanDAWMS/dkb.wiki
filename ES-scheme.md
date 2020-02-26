@@ -52,6 +52,9 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |trigger_config|Oracle|009|
 |user_name|Oracle|009|
 |vo|Oracle|009|
+|input_bytes|Rucio|091|
+|primary_input_deleted|Rucio|091|
+|primary_input_events|Rucio|091|
 
 ## Output datasets
 

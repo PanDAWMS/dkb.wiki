@@ -55,6 +55,10 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |input_bytes|Rucio|091|
 |primary_input_deleted|Rucio|091|
 |primary_input_events|Rucio|091|
+|hs06|Chicago ES|025|
+|toths06|Chicago ES|025|
+|toths06_failed|Chicago ES|025|
+|toths06_finished|Chicago ES|025|
 
 ## Output datasets
 

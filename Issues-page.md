@@ -1,6 +1,6 @@
 ### Page goal
 
-In this project, the issues page is mostly used for tracking long term goals and problems.
+In this project, the issues page was mostly used for tracking long term goals and problems. However, at some point Trello system was adopted as an instrument for such (and some other) things. Therefore, the issues are more or less obsolete and outdated, and the page is only used in some special cases. Please, refer to DKB's Trello for up-to-date information.
 
 ### Labels
 

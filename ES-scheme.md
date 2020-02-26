@@ -62,6 +62,7 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |chain_id|Derivative|017|id of a chain's root|
 |input_events|Derivative|017|
 |phys_category|Derivative|017||Is determined by hashtag_list and taskname|
+|_update_required||019||True if the record is incomplete and should be updated, False otherwise
 
 ## Output datasets
 

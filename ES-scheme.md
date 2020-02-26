@@ -6,8 +6,8 @@ Columns:
 * Field name
 * Source from which system the information is retrieved
 * Stages that acquire or change the field
-* Value - how the field is calculated
 * Comment
+* Value - how the field is calculated
 
 ## Tasks
 

@@ -5,7 +5,7 @@ Currently, DKB uses [elasticsearch](https://www.elastic.co/elasticsearch) as a f
 Columns:
 * Field name
 * Type - note that elasticsearch's mapping has no special definition of lists - for example, integer and list of integers are both defined as "integer", and the field's contents in this regard depend on what was put into it
-* Source from which system the information is retrieved (derivative means that it is not present in any source and is constructed from other fields)
+* Source from which system the information is retrieved ("derivative" means that it is not present in any source and is constructed from other fields, "service" means that the field is not the part of the data and serves other purposes)
 * Comment
 * Value - how the field is calculated
 
@@ -62,7 +62,7 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |chain_id|integer|Derivative|id of a chain's root|
 |input_events|long|Derivative|
 |phys_category|keyword|Derivative||Is determined by hashtag_list and taskname|
-|_update_required|boolean|||True if the record is incomplete and should be updated, False otherwise
+|_update_required|boolean|Service||True if the record is incomplete and should be updated, False otherwise
 
 ## Output datasets
 

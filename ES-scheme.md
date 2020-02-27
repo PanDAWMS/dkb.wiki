@@ -56,13 +56,13 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |primary_input_deleted|boolean|Rucio|
 |primary_input_events|long|Rucio|
 |hs06|long|Chicago ES|
-|toths06|long|Chicago ES|
-|toths06_failed|long|Chicago ES|
-|toths06_finished|long|Chicago ES|
+|toths06|long|Chicago ES|CPU resources used by the task|
+|toths06_failed|long|Chicago ES|'wasted' CPU resources|
+|toths06_finished|long|Chicago ES|CPU resources the task would use in the perfect world|
 |chain_id|integer|Derivative|id of a chain's root|
 |input_events|long|Derivative|
 |phys_category|keyword|Derivative||Is determined by hashtag_list and taskname|
-|_update_required|boolean|Service||True if the record is incomplete and should be updated, False otherwise
+|_update_required|boolean|Service|marks documents that contain incomplete information about object and thus must be updated sooner or later|True if the record is incomplete and should be updated, False otherwise
 
 ## Output datasets
 

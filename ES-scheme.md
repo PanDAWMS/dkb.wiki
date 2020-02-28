@@ -17,7 +17,7 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |---|---|---|---|---|
 |architecture|keyword|Oracle|
 |campaign|text|Oracle|
-|chain_data|integer|Oracle|List of ids of all tasks in a chain that ends with this task|
+|chain_data|integer|Oracle, table ATLAS_DEFT.t_production_task|task chain is a sequence of related tasks: each task's output is used as input for the next one|list of ids of all tasks in the chain that includes this task, constructed by subquery (tasks after this one are omitted)
 |core_count|short|Oracle|
 |ctag|keyword|Oracle|
 |description|text|Oracle|
@@ -59,7 +59,7 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |toths06|long|Chicago ES|CPU resources used by the task|
 |toths06_failed|long|Chicago ES|'wasted' CPU resources|
 |toths06_finished|long|Chicago ES|CPU resources the task would use in the perfect world|
-|chain_id|integer|Derivative|id of a chain's root|
+|chain_id|integer|Derivative|id of the chain's root (the first, initial task in it)|derived from `chain_data`
 |input_events|long|Derivative|
 |phys_category|keyword|Derivative||Is determined by hashtag_list and taskname|
 |_update_required|boolean|Service|marks documents that contain incomplete information about object and thus must be updated sooner or later|True if the record is incomplete and should be updated, False otherwise

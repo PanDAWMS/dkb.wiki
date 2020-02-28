@@ -21,7 +21,7 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |core_count|short|Oracle|
 |ctag|keyword|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |description|text|Oracle, table ATLAS_DEFT. t_prodmanager_ request||as-is|
-|end_time|date|Oracle|
+|end_time|date|Oracle, table ATLAS_DEFT. t_production_task||source field `endtime`|
 |energy_gev|integer|Oracle, table ATLAS_DEFT. t_prodmanager_ request||as-is|
 |geometry_version|keyword|Oracle|
 |hashtag_list|keyword|Oracle||String is lowercased and split into a list|
@@ -36,12 +36,12 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |project|text|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |requested_events|long|Oracle|
 |run_number|integer|Oracle|
-|start_time|date|Oracle|
+|start_time|date|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |status|keyword|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |step_id|integer|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |step_name|text|Oracle, table ATLAS_DEFT. t_step_template||as-is|
 |subcampaign|text|Oracle, table ATLAS_DEFT. t_production_task||as-is|
-|task_timestamp|date|Oracle|
+|task_timestamp|date|Oracle, table ATLAS_DEFT. t_production_task||source field `timestamp`|
 |taskid|integer|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |taskname|text|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |ticket_id|keyword|Oracle|

@@ -17,7 +17,7 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |---|---|---|---|---|
 |architecture|keyword|Oracle|
 |campaign|text|Oracle|
-|chain_data|integer|Oracle, table ATLAS_DEFT.t_production_task|task chain is a sequence of related tasks: each task's output is used as input for the next one|list of ids of all tasks in the chain that includes this task, constructed by subquery (tasks after this one are omitted)
+|chain_data|integer|Oracle, table ATLAS_DEFT. t_production_task|task chain is a sequence of related tasks: each task's output is used as input for the next one|list of ids of all tasks in the chain that includes this task, constructed by subquery (tasks after this one are omitted)
 |core_count|short|Oracle|
 |ctag|keyword|Oracle|
 |description|text|Oracle|

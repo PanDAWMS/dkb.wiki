@@ -61,7 +61,7 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |toths06_finished|long|Chicago ES|CPU resources the task would use in the perfect world|
 |chain_id|integer|Derivative|id of the chain's root (the first, initial task in it)|derived from `chain_data`
 |input_events|long|Derivative|
-|phys_category|keyword|Derivative||Is determined by hashtag_list and taskname|
+|phys_category|keyword|Derivative|physics category with which the task can be associated|Is [determined](../../../dkb/blob/master/Utils/Dataflow/017_adjustMetadata/adjustMetadata.py#L70) by hashtag_list and taskname|
 |_update_required|boolean|Service|marks documents that contain incomplete information about object and thus must be updated sooner or later|True if the record is incomplete and should be updated, False otherwise
 
 ## Output datasets

@@ -20,9 +20,9 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |chain_data|integer|Oracle, table ATLAS_DEFT. t_production_task|task chain is a sequence of related tasks: each task's output is used as input for the next one|list of ids of all tasks in the chain that includes this task, constructed by subquery (tasks after this one are omitted)
 |core_count|short|Oracle|
 |ctag|keyword|Oracle, table ATLAS_DEFT. t_production_task||as-is|
-|description|text|Oracle, table ATLAS_DEFT. t_prodmanager_request||as-is|
+|description|text|Oracle, table ATLAS_DEFT. t_prodmanager_ request||as-is|
 |end_time|date|Oracle|
-|energy_gev|integer|Oracle, table ATLAS_DEFT. t_prodmanager_request||as-is|
+|energy_gev|integer|Oracle, table ATLAS_DEFT. t_prodmanager_ request||as-is|
 |geometry_version|keyword|Oracle|
 |hashtag_list|keyword|Oracle||String is lowercased and split into a list|
 |n_events_per_job|long|Oracle|

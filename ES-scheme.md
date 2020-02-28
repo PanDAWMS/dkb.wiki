@@ -7,7 +7,7 @@ Columns:
 * Type - note that elasticsearch's mapping has no special definition of lists - for example, integer and list of integers are both defined as "integer", and the field's contents in this regard depend on what was put into it
 * Source from which system the information is retrieved ("derivative" means that it is not present in any source and is constructed from other fields, "service" means that the field is not the part of the data and serves other purposes)
 * Comment
-* Value - how the field is calculated
+* Value - how the field is calculated, "as-is" means value of the field with the same name in the source
 
 ## Tasks
 
@@ -52,9 +52,9 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |trigger_config|keyword|Oracle|
 |user_name|keyword|Oracle|
 |vo|keyword|Oracle|
-|input_bytes|long|Rucio|
-|primary_input_deleted|boolean|Rucio|
-|primary_input_events|long|Rucio|
+|input_bytes|long|Rucio||as-is, -1 if it is missing or error occurs
+|primary_input_deleted|boolean|Rucio||False if `input_bytes` is successfully retrieved from source, True otherwise
+|primary_input_events|long|Rucio||as-is
 |hs06|long|Chicago ES|
 |toths06|long|Chicago ES|CPU resources used by the task|
 |toths06_failed|long|Chicago ES|'wasted' CPU resources|

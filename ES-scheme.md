@@ -16,41 +16,41 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |Field name|Type|Source|Comment|Value|
 |---|---|---|---|---|
 |architecture|keyword|Oracle|
-|campaign|text|Oracle|
+|campaign|text|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |chain_data|integer|Oracle, table ATLAS_DEFT. t_production_task|task chain is a sequence of related tasks: each task's output is used as input for the next one|list of ids of all tasks in the chain that includes this task, constructed by subquery (tasks after this one are omitted)
 |core_count|short|Oracle|
-|ctag|keyword|Oracle|
-|description|text|Oracle|
+|ctag|keyword|Oracle, table ATLAS_DEFT. t_production_task||as-is|
+|description|text|Oracle, table ATLAS_DEFT. t_prodmanager_request||as-is|
 |end_time|date|Oracle|
-|energy_gev|integer|Oracle|
+|energy_gev|integer|Oracle, table ATLAS_DEFT. t_prodmanager_request||as-is|
 |geometry_version|keyword|Oracle|
 |hashtag_list|keyword|Oracle||String is lowercased and split into a list|
 |n_events_per_job|long|Oracle|
 |n_files_per_job|short|Oracle|
-|n_files_to_be_used|integer|Oracle|
+|n_files_to_be_used|integer|Oracle, table ATLAS_DEFT. t_production_task||source field `filestobeused`|
 |output_formats|keyword|Oracle||String is split into a list|
-|phys_group|text|Oracle|
-|pr_id|integer|Oracle|
-|primary_input|text|Oracle|
+|phys_group|text|Oracle, table ATLAS_DEFT. t_production_task||as-is|
+|pr_id|integer|Oracle, table ATLAS_DEFT. t_production_task||as-is|
+|primary_input|text|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |processed_events|long|Oracle|
-|project|text|Oracle|
+|project|text|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |requested_events|long|Oracle|
 |run_number|integer|Oracle|
 |start_time|date|Oracle|
-|status|keyword|Oracle|
-|step_id|integer|Oracle|
-|step_name|text|Oracle|
-|subcampaign|text|Oracle|
+|status|keyword|Oracle, table ATLAS_DEFT. t_production_task||as-is|
+|step_id|integer|Oracle, table ATLAS_DEFT. t_production_task||as-is|
+|step_name|text|Oracle, table ATLAS_DEFT. t_step_template||as-is|
+|subcampaign|text|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |task_timestamp|date|Oracle|
-|taskid|integer|Oracle|
-|taskname|text|Oracle|
+|taskid|integer|Oracle, table ATLAS_DEFT. t_production_task||as-is|
+|taskname|text|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |ticket_id|keyword|Oracle|
-|total_events|long|Oracle|
+|total_events|long|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |trans_home|keyword|Oracle|
 |trans_path|keyword|Oracle|
 |trans_uses|keyword|Oracle|
 |trigger_config|keyword|Oracle|
-|user_name|keyword|Oracle|
+|user_name|keyword|Oracle, table ATLAS_DEFT. t_production_task||source field `username`|
 |vo|keyword|Oracle|
 |input_bytes|long|Rucio||as-is, -1 if it is missing or error occurs
 |primary_input_deleted|boolean|Rucio||False if `input_bytes` is successfully retrieved from source, True otherwise

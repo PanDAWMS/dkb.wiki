@@ -32,9 +32,9 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |phys_group|text|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |pr_id|integer|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |primary_input|text|Oracle, table ATLAS_DEFT. t_production_task||as-is|
-|processed_events|long|Oracle|
+|processed_events|long|Oracle, table ATLAS_PANDA. jedi_datasets||Sum of source's `neventsused` corresponding to given `taskid` if it is not `Null`, `total_events` otherwise|
 |project|text|Oracle, table ATLAS_DEFT. t_production_task||as-is|
-|requested_events|long|Oracle|
+|requested_events|long|Oracle, table ATLAS_PANDA. jedi_datasets||Sum of source's `nevents` corresponding to given `taskid`|
 |run_number|integer|Oracle, table t_task||Extracted from source field `jedi_task_parameters`|
 |start_time|date|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |status|keyword|Oracle, table ATLAS_DEFT. t_production_task||as-is|

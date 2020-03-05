@@ -1,6 +1,6 @@
 ## Overview
 
-Currently, DKB uses [elasticsearch](https://www.elastic.co/elasticsearch) as a final storage, mapping can be found in [here](../../../dkb/blob/master/Utils/Elasticsearch/mapping/tasks.mapping). A single index (name?) stores 2 types of documents: `task` and `output_dataset`. The following tables list fields of the documents.
+Currently, DKB uses [elasticsearch](https://www.elastic.co/elasticsearch) as a final storage, mapping can be found in [here](https://github.com/PanDAWMS/dkb/blob/master/Utils/Elasticsearch/mapping/tasks.mapping). A single index (name?) stores 2 types of documents: `task` and `output_dataset`. The following tables list fields of the documents.
 
 Columns:
 * Field name
@@ -61,8 +61,8 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |toths06_failed|long|Chicago ES, index jobs_archive_* (clarify this)|'wasted' CPU resources|Sum of source's `hs06sec` where `jobstatus` is `failed`|
 |toths06_finished|long|Chicago ES, index jobs_archive_* (clarify this)|CPU resources the task would use in the perfect world|Sum of source's `hs06sec` where `jobstatus` is `finished`|
 |chain_id|integer|Derivative|id of the chain's root (the first, initial task in it)|derived from `chain_data`
-|input_events|long|Derivative||Is [calculated](../../../dkb/blob/master/Utils/Dataflow/017_adjustMetadata/adjustMetadata.py#L102) from several other fields' values|
-|phys_category|keyword|Derivative|physics category with which the task can be associated|Is [determined](../../../dkb/blob/master/Utils/Dataflow/017_adjustMetadata/adjustMetadata.py#L70) by hashtag_list and taskname|
+|input_events|long|Derivative||Is [calculated](https://github.com/PanDAWMS/dkb/commit/4a60263e977115b2ea9d5013469676c0420d172b#diff-3ab60ab37b5d92ed862ba33cca83e00aR132) from several other fields' values|
+|phys_category|keyword|Derivative|physics category with which the task can be associated|Is [determined](https://github.com/PanDAWMS/dkb/commit/4a60263e977115b2ea9d5013469676c0420d172b#diff-3ab60ab37b5d92ed862ba33cca83e00aR50) by hashtag_list and taskname|
 |_update_required|boolean|Service|marks documents that contain incomplete information about object and thus must be updated sooner or later|True if the record is incomplete and should be updated, False otherwise
 
 ## Output datasets

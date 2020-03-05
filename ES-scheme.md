@@ -56,10 +56,10 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |input_bytes|long|Rucio||as-is, -1 if it is missing or error occurs
 |primary_input_deleted|boolean|Rucio||False if `input_bytes` is successfully retrieved from source, True otherwise
 |primary_input_events|long|Rucio||as-is
-|hs06|long|Chicago ES, index tasks_archive_* (clarify this)||source field `cputime`|
-|toths06|long|Chicago ES, index jobs_archive_* (clarify this)|CPU resources used by the task|Sum of source's `hs06sec` where `jobstatus` is `failed` or `finished`|
-|toths06_failed|long|Chicago ES, index jobs_archive_* (clarify this)|'wasted' CPU resources|Sum of source's `hs06sec` where `jobstatus` is `failed`|
-|toths06_finished|long|Chicago ES, index jobs_archive_* (clarify this)|CPU resources the task would use in the perfect world|Sum of source's `hs06sec` where `jobstatus` is `finished`|
+|hs06|long|Chicago ES, index tasks_archive_*||source field `cputime`|
+|toths06|long|Chicago ES, index jobs_archive_*|CPU resources used by the task|Sum of source's `hs06sec` where `jobstatus` is `failed` or `finished`|
+|toths06_failed|long|Chicago ES, index jobs_archive_*|'wasted' CPU resources|Sum of source's `hs06sec` where `jobstatus` is `failed`|
+|toths06_finished|long|Chicago ES, index jobs_archive_*|CPU resources the task would use in the perfect world|Sum of source's `hs06sec` where `jobstatus` is `finished`|
 |chain_id|integer|Derivative|id of the chain's root (the first, initial task in it)|derived from `chain_data`
 |input_events|long|Derivative||Is [calculated](https://github.com/PanDAWMS/dkb/commit/4a60263e977115b2ea9d5013469676c0420d172b#diff-3ab60ab37b5d92ed862ba33cca83e00aR132) from several other fields' values|
 |phys_category|keyword|Derivative|physics category with which the task can be associated|Is [determined](https://github.com/PanDAWMS/dkb/commit/4a60263e977115b2ea9d5013469676c0420d172b#diff-3ab60ab37b5d92ed862ba33cca83e00aR50) by hashtag_list and taskname|

@@ -1,8 +1,8 @@
-## Docs
+### Docs
 
 * [[ES scheme]]
 
-## Developer guides
+### Developer guides
 
 * [[Development workflow]]
 * [[How to: tests]]

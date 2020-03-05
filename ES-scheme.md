@@ -25,11 +25,11 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |end_time|date|Oracle, table ATLAS_DEFT. t_production_task||source field `endtime`|
 |energy_gev|integer|Oracle, table ATLAS_DEFT. t_prodmanager_ request||as-is|
 |geometry_version|keyword|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
-|hashtag_list|keyword|Oracle||String is lowercased and split into a list|
+|hashtag_list|keyword|Oracle, table ATLAS_DEFT. t_hashtag||aggregation of source field `hashtag` is lowercased and split into a list|
 |n_events_per_job|long|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
 |n_files_per_job|short|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
 |n_files_to_be_used|integer|Oracle, table ATLAS_DEFT. t_production_task||source field `filestobeused`|
-|output_formats|keyword|Oracle||String is split into a list|
+|output_formats|keyword|Oracle, table ATLAS_DEFT. t_production_task||as-is, but split into a list|
 |phys_group|text (keyword)|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |pr_id|integer (keyword)|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |primary_input|text (keyword)|Oracle, table ATLAS_DEFT. t_production_task||as-is|

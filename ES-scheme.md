@@ -15,19 +15,19 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 
 |Field name|Type|Source|Comment|Value|
 |---|---|---|---|---|
-|architecture|keyword|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
+|architecture|keyword|Oracle, table ATLAS_DEFT. t_task||Extracted from source field `jedi_task_ parameters`|
 |campaign|text (keyword)|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |chain_data|integer|Oracle, table ATLAS_DEFT. t_production_task|task chain is a sequence of related tasks: each task's output is used as input for the next one|list of ids of all tasks in the chain that includes this task, constructed by subquery (tasks after this one are omitted)
-|conditions_tags|keyword|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
-|core_count|short|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
+|conditions_tags|keyword|Oracle, table ATLAS_DEFT. t_task||Extracted from source field `jedi_task_ parameters`|
+|core_count|short|Oracle, table ATLAS_DEFT. t_task||Extracted from source field `jedi_task_ parameters`|
 |ctag|keyword|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |description|text|Oracle, table ATLAS_DEFT. t_prodmanager_ request||as-is|
 |end_time|date|Oracle, table ATLAS_DEFT. t_production_task||source field `endtime`|
 |energy_gev|integer|Oracle, table ATLAS_DEFT. t_prodmanager_ request||as-is|
-|geometry_version|keyword|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
+|geometry_version|keyword|Oracle, table ATLAS_DEFT. t_task||Extracted from source field `jedi_task_ parameters`|
 |hashtag_list|keyword|Oracle, table ATLAS_DEFT. t_hashtag||aggregation of source field `hashtag` is lowercased and split into a list|
-|n_events_per_job|long|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
-|n_files_per_job|short|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
+|n_events_per_job|long|Oracle, table ATLAS_DEFT. t_task||Extracted from source field `jedi_task_ parameters`|
+|n_files_per_job|short|Oracle, table ATLAS_DEFT. t_task||Extracted from source field `jedi_task_ parameters`|
 |n_files_to_be_used|integer|Oracle, table ATLAS_DEFT. t_production_task||source field `filestobeused`|
 |output_formats|keyword|Oracle, table ATLAS_DEFT. t_production_task||as-is, but split into a list|
 |phys_group|text (keyword)|Oracle, table ATLAS_DEFT. t_production_task||as-is|
@@ -36,7 +36,7 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |processed_events|long|Oracle, table ATLAS_PANDA. jedi_datasets||Sum of source's `neventsused` corresponding to given `taskid` if it is not `Null`, `total_events` otherwise|
 |project|text (keyword)|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |requested_events|long|Oracle, table ATLAS_PANDA. jedi_datasets||Sum of source's `nevents` corresponding to given `taskid`|
-|run_number|integer (keyword)|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
+|run_number|integer (keyword)|Oracle, table ATLAS_DEFT. t_task||Extracted from source field `jedi_task_ parameters`|
 |start_time|date|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |status|keyword|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |step_id|integer|Oracle, table ATLAS_DEFT. t_production_task||as-is|
@@ -45,14 +45,14 @@ Documents of type `task` represent the tasks processing ATLAS' data.
 |task_timestamp|date|Oracle, table ATLAS_DEFT. t_production_task||source field `timestamp`|
 |taskid|integer (keyword)|Oracle, table ATLAS_DEFT. t_production_task||as-is|
 |taskname|text (keyword)|Oracle, table ATLAS_DEFT. t_production_task||as-is|
-|ticket_id|keyword|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
+|ticket_id|keyword|Oracle, table ATLAS_DEFT. t_task||Extracted from source field `jedi_task_ parameters`|
 |total_events|long|Oracle, table ATLAS_DEFT. t_production_task||as-is|
-|trans_home|keyword|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
-|trans_path|keyword|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
-|trans_uses|keyword|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
-|trigger_config|keyword|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
+|trans_home|keyword|Oracle, table ATLAS_DEFT. t_task||Extracted from source field `jedi_task_ parameters`|
+|trans_path|keyword|Oracle, table ATLAS_DEFT. t_task||Extracted from source field `jedi_task_ parameters`|
+|trans_uses|keyword|Oracle, table ATLAS_DEFT. t_task||Extracted from source field `jedi_task_ parameters`|
+|trigger_config|keyword|Oracle, table ATLAS_DEFT. t_task||Extracted from source field `jedi_task_ parameters`|
 |user_name|keyword|Oracle, table ATLAS_DEFT. t_production_task||source field `username`|
-|vo|keyword|Oracle, table t_task||Extracted from source field `jedi_task_ parameters`|
+|vo|keyword|Oracle, table ATLAS_DEFT. t_task||Extracted from source field `jedi_task_ parameters`|
 |input_bytes|long|Rucio||as-is, -1 if it is missing or error occurs
 |primary_input_deleted|boolean|Rucio||False if `input_bytes` is successfully retrieved from source, True otherwise
 |primary_input_events|long|Rucio||as-is

@@ -5,9 +5,9 @@ Currently, DKB uses [elasticsearch](https://www.elastic.co/elasticsearch) as a f
 Columns:
 * Field name
 * Type - note that elasticsearch's mapping has no special definition of lists - for example, integer and list of integers are both defined as "integer", and the field's actual contents, in this regard, depend on what was put into it. Some fields are stored in [multiple types](https://www.elastic.co/guide/en/elasticsearch/reference/master/multi-fields.html), in such cases the additional types are listed in brackets.
-* Source from which system the information is retrieved ("derivative" means that it is not present in any source and is constructed from other fields, "service" means that the field is not the part of the data and serves other purposes)
+* Source from which system the information is retrieved ("derivative" means that it is not present in any source and is constructed from other fields, "service" means that the field is not the part of the data and serves other purposes).
 * Comment
-* Value - how the field is calculated, "as-is" means value of the field with the same name in the source
+* Value - how the field is calculated, "as-is" means value of the field with the same name in the source.
 
 ## Tasks
 

@@ -21,6 +21,8 @@ JSON response format:
 
 NOTE: not all fields are presented simultaneously; e.g. if `"status"` is `"Fail"`, `"data"` clause will be missed. And vice versa: if `"status"` is `"OK"`, `"error"` details won't be provided.
 
+[[REST-API#table-of-contents|↑up]]
+
 == Server info ==
 
 '''Method name''': /server_info
@@ -30,6 +32,8 @@ NOTE: not all fields are presented simultaneously; e.g. if `"status"` is `"Fail"
 '''Parameters''': none
 
 '''Response format''': ...
+
+[[REST-API#table-of-contents|↑up]]
 
 == Method/category info ==
 
@@ -43,6 +47,8 @@ NOTE: ''method is not fully implemented.''
 
 '''Response format''': ...
 
+[[REST-API#table-of-contents|↑up]]
+
 == Task chain reconstruction ==
 
 '''Method name''': /task/chain
@@ -53,6 +59,8 @@ NOTE: ''method is not fully implemented.''
 * `?tid=...` -- task ID for which chain will be reconstructed.
 
 '''Response format''': ...
+
+[[REST-API#table-of-contents|↑up]]
 
 == Tasks distribution over time (by steps) ==
 
@@ -66,6 +74,8 @@ NOTE: ''method is not fully implemented.''
 
 '''Response format''': ...
 
+[[REST-API#table-of-contents|↑up]]
+
 == Derivation efficiency ==
 
 '''Method name''': /task/deriv
@@ -78,6 +88,8 @@ NOTE: ''method is not fully implemented.''
 
 '''Response format''': ...
 
+[[REST-API#table-of-contents|↑up]]
+
 == Campaign statistics ==
 
 '''Method name''': /campaign/stat
@@ -87,6 +99,8 @@ NOTE: ''method is not fully implemented.''
 '''Parameters''': ...
 
 '''Response format''': ...
+
+[[REST-API#table-of-contents|↑up]]
 
 == Steps statistics ==
 

@@ -98,4 +98,4 @@ NOTE: ''method is not fully implemented.''
 
 '''Response format''': ...
 
-[[#table-of-contents|↑up]]
+[[REST-API#table-of-contents|↑up]]

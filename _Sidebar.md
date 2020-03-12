@@ -1,6 +1,7 @@
 ### Docs
 
 * [[ES scheme]]
+* [[REST API]
 
 ### Developer guides
 

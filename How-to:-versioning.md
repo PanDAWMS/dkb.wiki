@@ -30,6 +30,8 @@ There are three main components of the DKB architecture:
     
 ## Currently established convention on versions tracking
 
+***Comment:*** some items are marked as ***(new)*** for these moments were not clearly discussed prior to this document creation, but are supposed to be taken as "established convention" since now. These items can be altered after discussion (see the next section).
+
 1. The `data4es` process:
     * versions are currently tracked by the repository [tags](https://github.com/PanDAWMS/dkb/tags);
     * tags are annotated (with changelog);

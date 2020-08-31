@@ -2,7 +2,7 @@ This is a brief overview of development workflow.
 
 Currently we have three long-living and (possibly) *multi-authored* branches:
 * 'master';
-* 'pyDKB';
+* ~'pyDKB'~ *(this branch still exists, but is not active; all changes to `pyDKB` library are done in PRs directly to `master`)*;
 * 'api'.
 
 To introduce some changes to the multi-authored branch:

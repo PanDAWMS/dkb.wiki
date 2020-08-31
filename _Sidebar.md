@@ -7,5 +7,6 @@
 
 * [[Development workflow]]
 * [[How to: tests]]
+* [[How to: versioning]]
 * [[Issues page]]
 * [[API|DKB REST API]]

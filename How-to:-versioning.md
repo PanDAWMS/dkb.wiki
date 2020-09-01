@@ -54,7 +54,7 @@ There are three main components of the DKB architecture:
     * version looks like `<MAJOR>.<MINOR>.<PATCH>`;
     * `<MAJOR>` number is increased if the changes break backwards compatibility (the integration process that used to work with the previous version will fail with the new one);
     * **(new)** `<MINOR>` number is increased if some new functionality is introduced (the integration process should probably be adapted to make use of it, but can keep on working as they used to);
-    * `<PATCH>` number is **set to the date of commit** formatted as `YYYYMMDD` if changes improve the library, but do not introduce any new functionality.
+    * **(new)** `<PATCH>` number is ~**set to the date of commit** formatted as `YYYYMMDD`~ increased if changes improve the library, but do not introduce any new functionality. 
 
     ***Comment:*** it means that `<MINOR>` number can not relate to more than one new feature; but since we do not add new features too often it must be alright.
 
@@ -65,10 +65,10 @@ There are three main components of the DKB architecture:
       * by the PR author;
       * ***(new)*** in a separate commit (and annotated with changelog);
       * ***(new)*** once per PR *(the PR's commit history should be rewritten if necessary);
-    * version looks like `<MAJOR>.<MINOR>.<PATCH>`;
+    * version looks like `<MAJOR>.<MINOR>.<PATCH>-dev`;
     * `<MAJOR>` number is increased if changes break backwards compatibility with the integration process *(previously used storage scheme is no longer supported)*;
     * **(new)** `<MINOR>` number is increased if changes introduce new functionality (e.g. a new method added);
-    * `<PATCH>` is **set to the date of commit** formatted as **`devYYYYMMDD`** if changes improve the library, *including improvements in the existing method's response*.
+    * **(new)** `<PATCH>` number is ~**set to the date of commit** formatted as **`devYYYYMMDD`**~ increased if changes improve the library, *including improvements in the existing method's response*.
 
     ***Comment:*** it is not clear for now when the `dev` prefix from the `<PATCH>` should be removed. Maybe *right now*.
 

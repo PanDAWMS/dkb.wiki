@@ -65,3 +65,25 @@ Due to its simplicity, the stage in this example does not really benefit from ba
 Where should it be used then? In stages where a batch can be processed more efficiently than a bunch of messages one by one. It is almost always the case for stages accessing data storages that have specialized means of accepting multiple data identificators at once: sending one request per message puts a lot of unnecessary pressure on the storage (unless it is specialized to work with such requests). Prime example here is AMI (stage 095 interacts with it):
 - AMI team specifically asked us to use batch processing.
 - The difference in speed between sending one request with several dataset names and one request per dataset name can easily be seen (caveat: time to get response from AMI may sometimes vary unexpectedly, thus affecting this "easily seen").
+
+## Message order
+
+DKB messages are, by design, independent - this means that stage is free to change the message order if there is something to gain from it. This also means that output messages can be (not)produced wherever it is convenient:
+
+```
+def process(stage, messages):
+    batch = []
+    for message in messages:
+        data = message.content()
+        if data['type'] == 'some very incorrect type':
+            sys.stderr.write("This message is very wrong, so I'm discarding it.")
+        elif data['type'] == 'some type that should be ignored by this stage':
+            sys.stderr.write("I should ignore this message, so I'm passing it on as-is.")
+            stage.output(JSONMessage(data))
+        else:
+            batch.append(data)
+    do_something_with_batch(batch)
+    for data in batch:
+        stage.output(JSONMessage(data))
+    return True
+```

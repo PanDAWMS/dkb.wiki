@@ -50,7 +50,7 @@ There are three main components of the DKB architecture:
       * in each PR where the library code is changed;
       * by the PR author;
       * ***(new)*** in a separate commit (and annotated with changelog);
-      * ***(new)*** once per PR *(the PR's commit history should be rewritten if necessary);
+      * ***(new)*** once per PR *(the PR's commit history should be rewritten if necessary)*;
     * version looks like `<MAJOR>.<MINOR>.<PATCH>`;
     * `<MAJOR>` number is increased if the changes break backwards compatibility (the integration process that used to work with the previous version will fail with the new one);
     * **(new)** `<MINOR>` number is increased if some new functionality is introduced (the integration process should probably be adapted to make use of it, but can keep on working as they used to);
@@ -64,7 +64,7 @@ There are three main components of the DKB architecture:
       * in each PR where the API server code is changed *(even if it changes only the main WSGI application code)*;
       * by the PR author;
       * ***(new)*** in a separate commit (and annotated with changelog);
-      * ***(new)*** once per PR *(the PR's commit history should be rewritten if necessary);
+      * ***(new)*** once per PR *(the PR's commit history should be rewritten if necessary)*;
     * version looks like `<MAJOR>.<MINOR>.<PATCH>-dev`;
     * `<MAJOR>` number is increased if changes break backwards compatibility with the integration process *(previously used storage scheme is no longer supported)*;
     * **(new)** `<MINOR>` number is increased if changes introduce new functionality (e.g. a new method added);

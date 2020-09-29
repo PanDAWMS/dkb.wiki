@@ -42,11 +42,13 @@ NOTE: not all fields are presented simultaneously; e.g. if `"status"` is `"Fail"
 
 == Method/category info ==
 
-NOTE: ''method is not fully implemented.''
+NOTE: ''available for all categories, but not for methods.''
 
-'''Method name''': /info
+'''Method name''': <nowiki>[/path/to/category]/info</nowiki>
 
 '''URL''': http://aiatlas172.cern.ch:5080/info?pretty
+
+'''URL''': http://aiatlas172.cern.ch:5080/task/info?pretty
 
 '''Parameters''': none
 

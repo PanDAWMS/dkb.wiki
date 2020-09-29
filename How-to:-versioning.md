@@ -61,16 +61,21 @@ There are three main components of the DKB architecture:
 1. The API server:
     * versions are tracked by `__version__` variable in `Utils/API/server/lib/dkb/api/__init__.py` file;
     * version is updated:
-      * in each PR where the API server code is changed *(even if it changes only the main WSGI application code)*;
+      * in each PR where the API server code is changed *(even if it changes only the main WSGI application code)*:
+        * ***(new)*** PR to `master`: first commit sets version with `-dev*` suffix, last one -- removes it;
+        * ***(new)*** PR to `api`: last commit updates `-dev*` suffix (once per PR; commit history may be rewritten if necessary);
       * by the PR author;
       * ***(new)*** in a separate commit (and annotated with changelog);
-      * ***(new)*** once per PR *(the PR's commit history should be rewritten if necessary)*;
-    * version looks like `<MAJOR>.<MINOR>.<PATCH>-dev`;
+    * version looks like `<MAJOR>.<MINOR>.<PATCH>[-devYYYYMMDD[a]]`;
     * `<MAJOR>` number is increased if changes break backwards compatibility with the integration process *(previously used storage scheme is no longer supported)*;
     * **(new)** `<MINOR>` number is increased if changes introduce new functionality (e.g. a new method added);
-    * **(new)** `<PATCH>` number is ~**set to the date of commit** formatted as **`devYYYYMMDD`**~ increased if changes improve the library, *including improvements in the existing method's response*.
-
-    ***Comment:*** it is not clear for now when the `dev` prefix from the `<PATCH>` should be removed. Maybe *right now*.
+    * **(new)** `<PATCH>` number is increased if changes improve the library, *including improvements in the existing method's response*;
+    * **(new)** suffix `-dev*`:
+      * is **set to the date of commit** formatted as **`devYYYYMMDD`**;
+      * may be extended with additional symbols like `dev20200917` -> `dev20200917a` -> `dev20200917b` if more than one update happened at the same date;
+      * added in `api` branch at the beginning of a new iteration of development (with a set of planned changes, after which the new release will supposedly be published/merged to `master`, in the commit log);
+      * updated in each PR merged to `api` (with proper changelog);
+      * removed before merging `api` to `master` (with full changelog from the last non-dev version).
 
 1. The whole system:
     * is not versioned right now at all.

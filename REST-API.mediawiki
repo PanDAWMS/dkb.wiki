@@ -129,16 +129,30 @@ NOTE: ''currently available for all categories, but not for methods.''
 ```
 
 [[REST-API#table-of-contents|↑up]]
+
 == Task chain reconstruction ==
 
 '''Method name''': /task/chain
 
-'''URL''': http://aiatlas172.cern.ch:5080/task/chain?tid=16655409&pretty
+'''URL''': http://aiatlas172.cern.ch:5080/task/chain?tid=21774573&pretty
+
+'''URL (nested demo)''': http://aiatlas172.cern.ch:5080/nested/task/chain?tid=21774573&pretty
 
 '''Parameters''':
 * <code>?tid=...</code> -- task ID for which chain will be reconstructed.
 
-'''Response format''': ...
+'''Response format''':
+```
+{
+  "status": "OK", 
+  "took_total_ms": 5653, 
+  "data": {
+    <p_tid1>: [<child_tid1>, ...], 
+    ...
+}}
+```
+
+, where <code>p_tidX</code>s are IDs of tasks that belong to the chain, and <code>child_tidY</code>s are a given task's successors' IDs.
 
 [[REST-API#table-of-contents|↑up]]
 

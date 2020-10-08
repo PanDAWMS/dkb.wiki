@@ -62,7 +62,7 @@ NOTE: field <code>"exception"</code> and its <code>"details"</code> appears for 
 
 == Method/category info ==
 
-NOTE: ''available for all categories, but not for methods.''
+NOTE: ''currently available for all categories, but not for methods.''
 
 '''Method name''': <nowiki>[/path/to/category]/info</nowiki>
 

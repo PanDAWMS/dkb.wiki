@@ -26,7 +26,7 @@ JSON response format:
 }
 ```
 
-NOTE: not all fields are presented simultaneously; e.g. if <code>"status"</code> is <code>"Fail"</code>, <code>"data"</code> clause will be missed. And vice versa: if <code>"status"</code> is <code>"OK"</code>, <code>"error"</code> details won't be provided (while <code>:"warning"</code> or <code>:"errors"</code> can be presented).
+NOTE: not all fields are presented simultaneously; e.g. if <code>"status"</code> is <code>"Fail"</code>, <code>"data"</code> clause will be missed. And vice versa: if <code>"status"</code> is <code>"OK"</code>, <code>"error"</code> details won't be provided (while <code>"warning"</code> or <code>"errors"</code> can be presented).
 
 NOTE: <code>"errors"</code> field will eventually be renamed to "warning".
 

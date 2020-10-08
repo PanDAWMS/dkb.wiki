@@ -22,13 +22,17 @@ JSON response format:
   "data": <method response>,
   "error": <error details>,
   "warning": <warning or list of warnings>,
-  "errors": <warning or list of warnings>
+  "errors": <warning or list of warnings>,
+  "exception": <exception name>,
+  "details": <exception details>
 }
 ```
 
 NOTE: not all fields are presented simultaneously; e.g. if <code>"status"</code> is <code>"Fail"</code>, <code>"data"</code> clause will be missed. And vice versa: if <code>"status"</code> is <code>"OK"</code>, <code>"error"</code> details won't be provided (while <code>"warning"</code> or <code>"errors"</code> can be presented).
 
 NOTE: <code>"errors"</code> field will eventually be renamed to <code>"warning"</code>.
+
+NOTE: field <code>"exception"</code> and its <code>"details"</code> appears for unhandled exceptions; some of them are OK (as <code>"MethodNotFound"</code> [[here|http://api.atlas-dkb.cern.ch:5080/unknown/method]]), but if you see some native Python exception -- please [[open an issue|https://github.com/PanDAWMS/dkb/issues/new]].
 
 [[REST-API#table-of-contents|↑up]]
 

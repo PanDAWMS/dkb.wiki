@@ -20,11 +20,15 @@ JSON response format:
   "took_total_ms": <ms>,
   "took_storage_ms": <ms>,
   "data": <method response>,
-  "error": <error details>
+  "error": <error details>,
+  "warning": <warning or list of warnings>,
+  "errors": <warning or list of warnings>
 }
 ```
 
-NOTE: not all fields are presented simultaneously; e.g. if <code>"status"</code> is <code>"Fail"</code>, <code>"data"</code> clause will be missed. And vice versa: if <code>"status"</code> is <code>"OK"</code>, <code>"error"</code> details won't be provided.
+NOTE: not all fields are presented simultaneously; e.g. if <code>"status"</code> is <code>"Fail"</code>, <code>"data"</code> clause will be missed. And vice versa: if <code>"status"</code> is <code>"OK"</code>, <code>"error"</code> details won't be provided (while <code>:"warning"</code> or <code>:"errors"</code> can be presented).
+
+NOTE: <code>"errors"</code> field will eventually be renamed to "warning".
 
 [[REST-API#table-of-contents|↑up]]
 

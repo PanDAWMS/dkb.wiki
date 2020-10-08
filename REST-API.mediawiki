@@ -89,6 +89,46 @@ NOTE: ''currently available for all categories, but not for methods.''
 
 [[REST-API#table-of-contents|↑up]]
 
+== Tasks keyword search ==
+
+'''Method name''': /task/kwsearch
+
+'''URL''': http://api.atlas-dkb.cern.ch:5080/task/kwsearch?production=true&analysis=false&kw=data16_13tev&kw=r11969&kw=32501&pretty
+
+'''URL (nested demo)''': http://api.atlas-dkb.cern.ch:5080/nested/task/kwsearch?production=true&analysis=false&kw=data16_13tev&kw=r11969&kw=32501&pretty
+
+'''Parameters''':
+* <code>?kw=...&kw=...</code> -- one or multiple keywords that must be present in the task's metadata:
+** NOTE: if ES wildcard symbols (<code>*</code>, <code>?</code>) are presented in the keyword, it will be checked '''only''' against <code>"taskname"</code> field.
+** NOTE: in terms of task name, plain keywords are splitted by dots and underscores and checked against corresponding pieces of the name, while for wildcard ones underscore is not a separator, but a normal symbol. It means that <code>?kw=data16.r11784</code> is equivalent to <code>?kw=data16&kw=r11784</code> and both of them will match taskname <code>data16_13TeV.00310691.physics_Main.merge.r11969_r11784_p4072</code>, but <code>?kw=data16.*_r11784</code> will only match tasks with tags part of name ending with <code>r11784</code>.
+* <code>?analysis</code> -- if analysis tasks should be included (default: <code>true</code>; to exclude: <code>?analysis=false</code>);
+* <code>?production</code> -- if production tasks should be included (default: <code>true</code>; to exclude: <code>?production=false</code>);
+* <code>?size=2000</code> -- number of tasks in response (default: <code>2000</code>);
+* <code>?ds_size=20</code> -- number of datasets in response (default: <code>20</code>):
+** NOTE: ignored in case of <code>/nested</code> method;
+* <code>?timeout=120</code> -- ES query timeout (sec) (default: <code>120</code>).
+
+'''Response format''':
+```
+{
+  "status": "OK",
+  "took_total_ms": 94, 
+  "took_storage_ms": 53, 
+  "total": 159, 
+  "data": [
+    {
+      "taskname": <task_name>, 
+      ...,
+      "output_dataset": [
+        {"name": <ds_name>, ...},
+        ...
+      ]
+    },
+    ...
+]}
+```
+
+[[REST-API#table-of-contents|↑up]]
 == Task chain reconstruction ==
 
 '''Method name''': /task/chain

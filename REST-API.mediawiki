@@ -10,8 +10,8 @@ __TOC__
 = Methods =
 
 Common parameters (for all methods):
-* `?rtype=...` -- response format. Allowed values: `json` (default), `img` (only for [http://aiatlas172.cern.ch:5080/task/hist?htags=mc16e_cp&rtype=img /task/hist]);
-* `?pretty` -- pretty-print JSON.
+* <code>?rtype=...</code> -- response format. Allowed values: <code>json</code> (default), <code>img</code> (only for [http://aiatlas172.cern.ch:5080/task/hist?htags=mc16e_cp&rtype=img /task/hist]);
+* <code>?pretty</code> -- pretty-print JSON.
 
 JSON response format:
 ```
@@ -24,7 +24,7 @@ JSON response format:
 }
 ```
 
-NOTE: not all fields are presented simultaneously; e.g. if `"status"` is `"Fail"`, `"data"` clause will be missed. And vice versa: if `"status"` is `"OK"`, `"error"` details won't be provided.
+NOTE: not all fields are presented simultaneously; e.g. if <code>"status"</code> is <code>"Fail"</code>, <code>"data"</code> clause will be missed. And vice versa: if <code>"status"</code> is <code>"OK"</code>, <code>"error"</code> details won't be provided.
 
 [[REST-API#table-of-contents|↑up]]
 
@@ -63,7 +63,7 @@ NOTE: ''available for all categories, but not for methods.''
 '''URL''': http://aiatlas172.cern.ch:5080/task/chain?tid=16655409&pretty
 
 '''Parameters''':
-* `?tid=...` -- task ID for which chain will be reconstructed.
+* <code>?tid=...</code> -- task ID for which chain will be reconstructed.
 
 '''Response format''': ...
 
@@ -76,7 +76,7 @@ NOTE: ''available for all categories, but not for methods.''
 '''URL''': http://aiatlas172.cern.ch:5080/task/hist?htags=mc16e_cp&pretty
 
 '''Parameters''':
-* `?rtype=...` -- response format: JSON (`json`) or PNG image (`img`);
+* <code>?rtype=...</code> -- response format: JSON (`json`) or PNG image (`img`);
 * ...
 
 '''Response format''': ...
@@ -90,8 +90,8 @@ NOTE: ''available for all categories, but not for methods.''
 '''URL''': http://aiatlas172.cern.ch:5080/task/deriv?project=data18_13TeV&amitag=p3553&pretty
 
 '''Parameters''':
-* `?amitag=...` -- ...;
-* `?project=...` -- ... .
+* <code>?amitag=...</code> -- ...;
+* <code>?project=...</code> -- ... .
 
 '''Response format''': ...
 

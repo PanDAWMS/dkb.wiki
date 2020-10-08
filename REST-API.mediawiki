@@ -154,6 +154,8 @@ NOTE: ''currently available for all categories, but not for methods.''
 
 , where <code>p_tidX</code>s are IDs of tasks that belong to the chain, and <code>child_tidY</code>s are a given task's successors' IDs.
 
+NOTE: <code>took_storage_ms</code> field is not missed here, it's not provided yet for this method.
+
 [[REST-API#table-of-contents|↑up]]
 
 == Tasks distribution over time (by steps) ==

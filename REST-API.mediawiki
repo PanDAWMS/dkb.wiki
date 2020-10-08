@@ -164,11 +164,40 @@ NOTE: <code>took_storage_ms</code> field is not missed here, it's not provided y
 
 '''URL''': http://aiatlas172.cern.ch:5080/task/hist?htags=mc16e_cp&pretty
 
-'''Parameters''':
-* <code>?rtype=...</code> -- response format: JSON (`json`) or PNG image (`img`);
-* ...
+'''URL (img)''': http://aiatlas172.cern.ch:5080/task/hist?htags=mc16e_cp&rtype=img
 
-'''Response format''': ...
+'''URL (demo nested)''': http://api.atlas-dkb.cern.ch:5080/nested/task/hist?htags=returnofrpvllreprocessingdata16
+
+'''Parameters''':
+* <code>?rtype=...</code> -- response format: JSON (<code>json</code>) or PNG image (<code>img</code>);
+* <code>?start=...</code> -- left border of time interval (supported formats: <code>YYYY-MM-DD</code>, <code>YYYY-MM-DDTHH:MM:SS</code>);
+* <code>?end=...</code> -- right border of time interval (supported formats: <code>YYYY-MM-DD</code>, <code>YYYY-MM-DDTHH:MM:SS</code>);
+* <code>?detailed</code> -- do not join <code>* Merge</code> steps into a single <code>Merge</code> step (default: <code>false</code>);
+* <code>?bins=...</code> -- number of bins in histogram (default: number of data points, but not more than 400).
+
+'''Response format''':
+```
+{
+  "status": "OK",
+  "took_total_ms": 22, 
+  "took_storage_ms": 12, 
+  "total": 159, 
+  "data": {
+    "data": {
+      "x": [
+        [<x1_1_YYYY-MM-DD>, ...],
+        [<x2_1_YYYY-MM-DD>, ...],
+        ...
+      ],
+      "y": [
+        [<y1_1_NN>, ...],
+        [<y2_1_NN>, ...],
+        ...
+      ]
+    },
+    "legend": [<series1_name>, <series2_name>, ...]
+}}
+```
 
 [[REST-API#table-of-contents|↑up]]
 

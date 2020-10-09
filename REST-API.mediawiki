@@ -2,7 +2,7 @@
 
 ----
 
-DKB REST API is available (from CERN network) at: http://aiatlas172.cern.ch:5080/
+DKB REST API is available (from CERN network) at: http://api.atlas-dkb.cern.ch:5080/
 
 
 __TOC__
@@ -10,7 +10,7 @@ __TOC__
 = Methods =
 
 Common parameters (for all methods):
-* <code>?rtype=...</code> -- response format. Allowed values: <code>json</code> (default), <code>img</code> (only for [http://aiatlas172.cern.ch:5080/task/hist?htags=mc16e_cp&rtype=img /task/hist]);
+* <code>?rtype=...</code> -- response format. Allowed values: <code>json</code> (default), <code>img</code> (only for [http://api.atlas-dkb.cern.ch:5080/task/hist?htags=mc16e_cp&rtype=img /task/hist]);
 * <code>?pretty</code> -- pretty-print JSON.
 
 JSON response format:
@@ -40,9 +40,9 @@ NOTE: field <code>"exception"</code> and its <code>"details"</code> appears for 
 
 '''Method name''': /server_info
 
-'''URL''': http://aiatlas172.cern.ch:5080/server_info?pretty
+'''URL''': http://api.atlas-dkb.cern.ch:5080/server_info?pretty
 
-'''URL (nested demo)''': http://aiatlas172.cern.ch:5080/nested/server_info?pretty
+'''URL (nested demo)''': http://api.atlas-dkb.cern.ch:5080/nested/server_info?pretty
 
 '''Parameters''': none
 
@@ -66,11 +66,11 @@ NOTE: ''currently available for all categories, but not for methods.''
 
 '''Method name''': <nowiki>[/path/to/category]/info</nowiki>
 
-'''URL''': http://aiatlas172.cern.ch:5080/info?pretty
+'''URL''': http://api.atlas-dkb.cern.ch:5080/info?pretty
 
-'''URL''': http://aiatlas172.cern.ch:5080/task/info?pretty
+'''URL''': http://api.atlas-dkb.cern.ch:5080/task/info?pretty
 
-'''URL (nested demo)''': http://aiatlas172.cern.ch:5080/nested/task/info?pretty
+'''URL (nested demo)''': http://api.atlas-dkb.cern.ch:5080/nested/task/info?pretty
 
 '''Parameters''': none
 
@@ -134,9 +134,9 @@ NOTE: ''currently available for all categories, but not for methods.''
 
 '''Method name''': /task/chain
 
-'''URL''': http://aiatlas172.cern.ch:5080/task/chain?tid=21774573&pretty
+'''URL''': http://api.atlas-dkb.cern.ch:5080/task/chain?tid=21774573&pretty
 
-'''URL (nested demo)''': http://aiatlas172.cern.ch:5080/nested/task/chain?tid=21774573&pretty
+'''URL (nested demo)''': http://api.atlas-dkb.cern.ch:5080/nested/task/chain?tid=21774573&pretty
 
 '''Parameters''':
 * <code>?tid=...</code> -- task ID for which chain will be reconstructed.
@@ -162,9 +162,9 @@ NOTE: <code>took_storage_ms</code> field is not missed here, it's not provided y
 
 '''Method name''': /task/hist
 
-'''URL''': http://aiatlas172.cern.ch:5080/task/hist?htags=mc16e_cp&pretty
+'''URL''': http://api.atlas-dkb.cern.ch:5080/task/hist?htags=mc16e_cp&pretty
 
-'''URL (img)''': http://aiatlas172.cern.ch:5080/task/hist?htags=mc16e_cp&rtype=img
+'''URL (img)''': http://api.atlas-dkb.cern.ch:5080/task/hist?htags=mc16e_cp&rtype=img
 
 '''URL (demo nested)''': http://api.atlas-dkb.cern.ch:5080/nested/task/hist?htags=returnofrpvllreprocessingdata16
 
@@ -205,9 +205,9 @@ NOTE: <code>took_storage_ms</code> field is not missed here, it's not provided y
 
 '''Method name''': /task/deriv
 
-'''URL''': http://aiatlas172.cern.ch:5080/task/deriv?project=mc16_13TeV&amitag=r11748&pretty
+'''URL''': http://api.atlas-dkb.cern.ch:5080/task/deriv?project=mc16_13TeV&amitag=r11748&pretty
 
-'''URL (demo nested)''': http://aiatlas172.cern.ch:5080/task/deriv?project=mc16_13TeV&amitag=r11748&pretty
+'''URL (demo nested)''': http://api.atlas-dkb.cern.ch:5080/task/deriv?project=mc16_13TeV&amitag=r11748&pretty
 
 '''Parameters''':
 * <code>?amitag=...&amitag=...</code> -- tasks selection parameter: one or multiple current (last) AMI tag(s) (<code>ctag</code> field value);
@@ -240,9 +240,9 @@ NOTE: <code>took_storage_ms</code> field is not missed here, it's not provided y
 
 '''Method name''': /campaign/stat
 
-'''URL''': http://aiatlas172.cern.ch:5080/campaign/stat?pretty&htag=htag=returnofrpvllreprocessingdata16&step_type=ctag_format&events_src=task
+'''URL''': http://api.atlas-dkb.cern.ch:5080/campaign/stat?pretty&htag=htag=returnofrpvllreprocessingdata16&step_type=ctag_format&events_src=task
 
-'''URL (demo nested)''': http://aiatlas172.cern.ch:5080/nested/campaign/stat?pretty&htag=returnofrpvllreprocessingdata16&step_type=ctag_format&events_src=task
+'''URL (demo nested)''': http://api.atlas-dkb.cern.ch:5080/nested/campaign/stat?pretty&htag=returnofrpvllreprocessingdata16&step_type=ctag_format&events_src=task
 
 '''Parameters''':
 * <code>?step_type=step</code> -- step definition type (default: <code>step</code>):

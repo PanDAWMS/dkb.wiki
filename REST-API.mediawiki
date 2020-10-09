@@ -1,7 +1,3 @@
-''NOTE: The page is under construction.''
-
-----
-
 DKB REST API is available (from CERN network) at: http://api.atlas-dkb.cern.ch:5080/
 
 

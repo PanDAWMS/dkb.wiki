@@ -312,10 +312,54 @@ NOTE: <code>took_storage_ms</code> field is not missed here, it's not provided y
 
 '''Method name''': /step/stat
 
-'''URL''': http://aiatlas172.cern.ch:5080/step/stat?pretty&htag=newfastcalosimntuponly
+'''URL''': http://api.atlas-dkb.cern.ch:5080/step/stat?pretty&htag=returnofrpvllreprocessingdata16&step_type=ctag_format
 
-'''Parameters''': ...
+'''URL (demo nested)''': http://api.atlas-dkb.cern.ch:5080/nested/step/stat?pretty&htag=returnofrpvllreprocessingdata16&step_type=ctag_format
 
-'''Response format''': ...
+'''Parameters''':
+* <code>?step_type=step</code> -- step definition type (default: <code>step</code>):
+** <code>step</code> for MC steps,
+** <code>ctag_format</code> for steps definde by task's <code>ctag</code> field (current AMI tag) plus output dataset data format;
+* <code>?<param>=<val>&<param>=...</code> -- task selection parameters:
+** <code><param></code> -- task attribute name according to [[mapping|https://github.com/PanDAWMS/dkb/wiki/ES-scheme]] (<code>project</code>, <code>ctag</code>, <code>taskid</code>, <code>pr_id</code>, ...),
+** <code><val></code> -- parameter value:
+*** exact field value;
+*** exact field value with logical prefix:
+**** <code>&</code> -- field must have this value (use <code>%26</code> or urlencode to pass this symbol) (not implemented);
+**** <code>|</code> -- field must have one of values marked with this prefix (default);
+**** <code>!</code> -- field must not have this value.
+
+'''Response format''':
+```
+{
+  "status": "OK", 
+  "warning": "Formats 'DAOD', 'DRAW' are excluded from the statistics.", 
+  "took_total_ms": 3706, 
+  "took_storage_ms": 3592, 
+  "total": <number of matched documents>, 
+  "data": [
+    {
+      "name": <step name (MC step or "FORMAT:ctag")>, 
+      "step_status": <"Unknown"|"StepDone"|"StepProgressing"|"StepNotStarted">,
+      "percent_done": <% of already processed events (in <input_events>); 100% only if _all_ events are processed>, 
+      "percent_running": <% of not yet processed events for tasks in state: "running" (in <input_events>)>, 
+      "percent_pending": <% of not processed and not running events (in <input_events>)>, 
+      "duration": <N days>, 
+      "total_tasks": <N tasks>,
+      "finished_tasks": <N tasks in state: "done", "finished">, 
+      "total_events": <sum of total_events field>, 
+      "processed_events": <N processed events (total_events for MC steps, processed_events for ctag_format steps)>, 
+      "input_bytes": <size of primary input datasets>, 
+      "input_events": <N input_events>, 
+      "finished_bytes": <total size of primary input datasets for tasks in state: "done", "finished">, 
+      "output_bytes": <size of output datasets>, 
+      "hs06": <CPU usage>, 
+      "cpu_failed": <hs06_failed>, 
+      "input_not_removed_tasks": <N tasks, primary input of which is not yet removed (to know how precise are numbers based on DS metadata)>, 
+      "output_not_removed_tasks": <N tasks, output dataset of which is not yet removed (to know how precise are numbers based on DS metadata)>
+    },
+    ...
+]}
+```
 
 [[REST-API#table-of-contents|↑up]]

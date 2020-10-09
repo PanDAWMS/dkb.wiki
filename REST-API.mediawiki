@@ -240,11 +240,71 @@ NOTE: <code>took_storage_ms</code> field is not missed here, it's not provided y
 
 '''Method name''': /campaign/stat
 
-'''URL''': http://aiatlas172.cern.ch:5080/campaign/stat?pretty&htag=draw_reprocessing012020&step_type=ctag_format&events_src=task
+'''URL''': http://aiatlas172.cern.ch:5080/campaign/stat?pretty&htag=htag=returnofrpvllreprocessingdata16&step_type=ctag_format&events_src=task
 
-'''Parameters''': ...
+'''URL (demo nested)''': http://aiatlas172.cern.ch:5080/nested/campaign/stat?pretty&htag=returnofrpvllreprocessingdata16&step_type=ctag_format&events_src=task
 
-'''Response format''': ...
+'''Parameters''':
+* <code>?step_type=step</code> -- step definition type (default: <code>step</code>):
+** <code>step</code> for MC steps,
+** <code>ctag_format</code> for steps definde by task's <code>ctag</code> field (current AMI tag) plus output dataset data format;
+* <code>?events_src=ds</code> -- way to calculate number of output events (default: <code>ds</code>):
+** <code>ds</code> -- number of events in output dataset,
+** <code>task</code> -- number of processed events of tasks in state: <code>done</code>, <code>finished</code>,
+** <code>all</code> -- provide all possible values as hash (output/input events ratio in response will be <code>null</code>);
+* <code>?<param>=<val>&<param>=...</code> -- task selection parameters:
+** <code><param></code> -- task attribute name according to [[mapping|https://github.com/PanDAWMS/dkb/tree/master/Utils/Elasticsearch/mapping]] (<code>project</code>, <code>ctag</code>, <code>taskid</code>, <code>pr_id</code>, ...),
+** <code><val></code> -- parameter value:
+*** exact field value;
+*** exact field value with logical prefix:
+**** <code>&</code> -- field must have this value (use <code>%26</code> or urlencode to pass this symbol) (not implemented);
+**** <code>|</code> -- field must have one of values marked with this prefix (default);
+**** <code>!</code> -- field must not have this value.
+
+'''Response format''':
+```
+{
+  "status": "OK", 
+  "took_total_ms": 182, 
+  "took_storage_ms": 171,
+  "total": <number of matched documents>, 
+  "data": {
+    "last_update": <last registered task timestamp>,
+    "date_format": <datetime format>,
+    "tasks_processing_summary": {
+      <step>: {
+        <status>: <N tasks>, ...,
+        "start": <earliest start time>,
+        "end": <latest end time>
+      },
+      ...
+    },
+    "overall_events_processing_summary": {
+      <step>: {
+        "input": <N events>,
+        "output": <N events>,
+        "ratio": <output>/<input> /* null if 'events_src' is 'all' */
+      },
+      ...
+    },
+    "tasks_updated_24h": {
+      <step>: {
+        <status>: {
+          "total": <N tasks>,
+          "updated": <N tasks>
+        },
+        ...
+      },
+      ...
+    },
+    "events_daily_progress": {
+      <step>: {
+        <date>: <N events processed by tasks finished at the <date> day>,
+        ...
+      },
+      ...
+}}}
+```
 
 [[REST-API#table-of-contents|↑up]]
 

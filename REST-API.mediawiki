@@ -232,6 +232,8 @@ NOTE: only tasks with <code>primary_input</code>'s data format <code>AOD</code> 
 ]}
 ```
 
+NOTE: <code>took_storage_ms</code> field is not missed here, it's not provided yet for this method.
+
 [[REST-API#table-of-contents|↑up]]
 
 == Campaign statistics ==

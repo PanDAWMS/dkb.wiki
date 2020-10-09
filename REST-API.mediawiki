@@ -253,7 +253,7 @@ NOTE: <code>took_storage_ms</code> field is not missed here, it's not provided y
 ** <code>task</code> -- number of processed events of tasks in state: <code>done</code>, <code>finished</code>,
 ** <code>all</code> -- provide all possible values as hash (output/input events ratio in response will be <code>null</code>);
 * <code>?<param>=<val>&<param>=...</code> -- task selection parameters:
-** <code><param></code> -- task attribute name according to [[mapping|https://github.com/PanDAWMS/dkb/tree/master/Utils/Elasticsearch/mapping]] (<code>project</code>, <code>ctag</code>, <code>taskid</code>, <code>pr_id</code>, ...),
+** <code><param></code> -- task attribute name according to [[mapping|https://github.com/PanDAWMS/dkb/wiki/ES-scheme]] (<code>project</code>, <code>ctag</code>, <code>taskid</code>, <code>pr_id</code>, ...),
 ** <code><val></code> -- parameter value:
 *** exact field value;
 *** exact field value with logical prefix:

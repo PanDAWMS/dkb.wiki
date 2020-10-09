@@ -205,13 +205,32 @@ NOTE: <code>took_storage_ms</code> field is not missed here, it's not provided y
 
 '''Method name''': /task/deriv
 
-'''URL''': http://aiatlas172.cern.ch:5080/task/deriv?project=data18_13TeV&amitag=p3553&pretty
+'''URL''': http://aiatlas172.cern.ch:5080/task/deriv?project=mc16_13TeV&amitag=r11748&pretty
+
+'''URL (demo nested)''': http://aiatlas172.cern.ch:5080/task/deriv?project=mc16_13TeV&amitag=r11748&pretty
 
 '''Parameters''':
-* <code>?amitag=...</code> -- ...;
-* <code>?project=...</code> -- ... .
+* <code>?amitag=...&amitag=...</code> -- tasks selection parameter: one or multiple current (last) AMI tag(s) (<code>ctag</code> field value);
+* <code>?project=...</code> -- tasks selection parameter: project name.
 
-'''Response format''': ...
+NOTE: only tasks with <code>primary_input</code>'s data format <code>AOD</code> and <code>RPVLL</code> are selected for statistics calculation.
+
+'''Response format''':
+```
+{
+  "status": "OK", 
+  "took_total_ms": 240, 
+  "data": [
+    {
+      "task_ids": [<tid_1>, ...], 
+      "output": <output data format>, 
+      "tasks": <N tasks>, 
+      "ratio": <output/input datasets size ratio>, 
+      "events_ratio": <output/input datasets events number ratio>
+    }, 
+    ...
+]}
+```
 
 [[REST-API#table-of-contents|↑up]]
 

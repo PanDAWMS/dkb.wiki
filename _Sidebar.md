@@ -3,6 +3,10 @@
 * [[ES scheme]]
 * [[REST API]]
 
+### Wiki
+
+* [[ATLAS metadata: information model]]
+
 ### Developer guides
 
 * [[Development workflow]]

@@ -6,6 +6,8 @@
 ### Wiki
 
 * [[ATLAS metadata: information model]]
+* [[ETL process]]
+* [[Internal communication protocol]]
 
 ### Developer guides
 
@@ -15,3 +17,4 @@
 * [[How to: batch processing]]
 * [[Issues page]]
 * [[API|DKB REST API]]
+* [[How to: DKB instance from scratch]]

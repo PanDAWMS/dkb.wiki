@@ -16,7 +16,7 @@ Table of contents
 
 * [[ATLAS metadata: information model]] (on which the DKB@ATLAS instance is based)
 * [[How to: DKB instance from scratch]]
-* [[ETL process]] -- basic concepts description
+* [[ETL process]] -- basic concepts and specifications
 * [[Internal communication protocol]] -- protocol specification
 
 ### Developer guides

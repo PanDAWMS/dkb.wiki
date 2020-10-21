@@ -1,14 +1,9 @@
-This page describes components of the ETL process:
-* process:
-  * schedule;
-  * description:
-    * stages (start instructions);
-    * links (data transfer channels);
-  * implementation:
-    * stages;
-      * worker;
-      * supervisor;
-    * process builder;
-    * management utils.
+This section provides description and specification for all components of the ETL process.
 
-*To Be Continued...*
+
+### Table of contents
+1. [[ETL: glossary]]
+1. [[Internal communication protocol]]
+
+
+

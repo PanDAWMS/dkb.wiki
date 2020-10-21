@@ -37,4 +37,7 @@
 
   <dt><a name="worker">Worker</a></dt>
   <dd>Stage component responsible for case-specific operations on data: querying external metadata source (<i><b><a href="#main-source">main</a></b></i> or <i><b><a href="#secondary-source">secondary</a></b></i>), transformation or pushing the processing results to the <i><b><a href="#final-storage">final storage</a></b></i>. Usually has an individual implementation for each case-specific operation, but some workers can be reused in similar situations (e.g. in case of format conversion stage).</dd>
+
+  <dt><a name="worker-run-instructions">Worker run instructions</a></dt>
+  <dd>Instruction on how to run given <i><b><a href="#worker">worker's</a></b></i> instance (e.g. command line).</dd>
 </dl>

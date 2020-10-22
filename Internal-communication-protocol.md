@@ -1,6 +1,6 @@
 This page provides specification of the internal communication protocol, developed for data and flow control commands transfer between [[supervisor|ETL: glossary#supervisor]] and [[worker|ETL: glossary#worker]] of the [[ETL process|ETL: glossary#etl-process]]' [[stages|ETL: glossary#etl-stage]].
 
-# General terms.
+# General terms
 
 1. The protocol is used for inter-process communication.
 1. The protocol purpose is data transfer and data flow control between two processes: stage supervisor (`S`) and worker (`W`).
@@ -29,17 +29,104 @@ This page provides specification of the internal communication protocol, develop
     * usage: 
 1. `S` and `W` processes communication scenario depends on the stage's type (E-, T- or L-).
 
-#  E-stage scenario (plain).
+##  E-stage scenario (plain)
 
-1. `S` executes `W`'s run instruction and starts waiting for messages at `W`'s `STDOUT`.
-1. `W` executes "extraction" operation and generates messages for data flow.
-1. `W` sends messages to `STDOUT` one by one.
-1. `W` stops operation (closes `STDOUT`).
-1. `S` reads all messages from the `W`'s `STDOUT`.
-1. `S` passes read messages to the next stage.
+1. `S`:
+    * execute `W`'s run instruction;
+    * until `W-STDOUT` is open:
+      * read `<message>` from `W-STDOUT`;
+      * pass `<message>` downstream (to the next stage);
+      * repeat;
+    * repeat.
+1. `W`:
+    * execute "extraction" operation;
+    * generate `<messages>` for data flow;
+    * write `<messages>` to `W-STDOUT` (one by one);
+    * close `W-STDOUT` (exit).
 
-# E-stage scenario (cyclic).
+## E-stage scenario (cyclic)
 
-1. `S` sends `GET` marker to (already running) `W`'s `STDIN` and starts waiting for messages at `W`'s `STDOUT`.
+1. `S`:
+    * send `GET` marker to (already running) `W` (write to `W-STDIN`) __(*)__
 
-***To Be Continued...***
+      OR
+
+      send `<message>` with last and current (start and end) offset values to (already running) `W` (write to `W-STDIN`); __(**)__
+    * until `EOP` is at `W-STDOUT`:
+      * read `<message>` from `W-STDOUT`;
+      * pass `<message>` downstream (to the next stage);
+      * repeat;
+    * repeat.
+  
+1. `W`:
+    * read `GET` marker from `W-STDIN` __(*)__
+
+      OR
+
+      read `<message>` with start and end offset values; __(**)__
+    * execute "extraction" operation;
+    * generate `<messages>` for data flow;
+    * write `<messages>` to `W-STDOUT` (one by one);
+    * write `EOP` to `W-STDOUT`;
+    * repeat.
+  
+__(*)__ Offset managed at `W`'s side (e.g. local storage in standalone version).  
+__(**)__ Offset managed at `S`'es side.
+
+## T- and L-stage scenario (single message)
+
+NOTE: *L-stage produces empty transformation result.*
+
+1. `S`:
+    * send `<message>` to (already running) `W` (write to `W-STDIN`);
+    * until `EOP` is at `W-STDOUT`:
+      * read `<message>` from `W-STDOUT`;
+      * pass `<message>` downstream (to the next stage);
+      * repeat;
+    * repeat.
+1. `W`:
+    * read `<message>` from `W-STDIN`;
+    * process `<message>` (transform it to one, multiple or zero messages);
+    * write transformation result message(s) to `W-STDOUT`, if any;
+    * write `EOP` to `W-STDOUT`;
+    * repeat.
+
+## T- and L-stage scenario (batch processing)
+
+NOTE: *L-stage produces empty transformation result.*
+
+1. `S`:
+    * send `<message>` to (already running) `W` (write to `W-STDIN`);
+    * while `BNC` is at `W-STDOUT` __(*)__
+
+      OR
+
+      while number of sent messages is less than `BATCH_SIZE`: __(**)__:
+      * IF there are `<messages>` to be sent:
+        * write `<message>` to `W-STDIN`;
+      * ELSE:
+        * write `EOB`;
+      * repeat;
+    * write `EOB` to `W-STDIN`; __(**)__
+    * until `EOP` is at `W-STDOUT`:
+      * read `<message>` from `W-STDOUT`;
+      * pass `<message>` downstream (to the next stage);
+      * repeat;
+    * repeat.
+
+1. `W`:
+    * until number of read messages is greater then (or equal to) the `BATCH_SIZE` OR `EOB` is at `W-STDIN` __(*)__  
+
+      OR
+
+      until `EOB` is at `STDIN`: __(**)__
+        * read `<message>` from `W-STDIN`;
+        * write `BNC` to `W-STDOUT`; __(*)__
+        * repeat;
+    * process all `<messages>` (transform each to one, multiple or zero messages);
+    * write transformation result message(s) to `W-STDOUT`, if any;
+    * write `EOP` to `W-STDOUT`;
+    * repeat.
+
+__(*)__ Worker-driven batch processing.  
+__(**)__ Supervisor-driven batch processing.

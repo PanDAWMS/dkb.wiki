@@ -86,7 +86,7 @@ NOTE: *L-stage produces empty transformation result.*
     * repeat.
 1. `W`:
     * read `<message>` from `W-STDIN`;
-    * process `<message>` (transform it to one, multiple or zero messages);
+    * process `<message>` (transform it to one, multiple or zero messages / load to final storage);
     * write transformation result message(s) to `W-STDOUT`, if any;
     * write `EOP` to `W-STDOUT`;
     * repeat.
@@ -124,7 +124,7 @@ NOTE: *L-stage produces empty transformation result.*
         * read `<message>` from `W-STDIN`;
         * write `BNC` to `W-STDOUT`; __(*)__
         * repeat;
-    * process all `<messages>` (transform each to one, multiple or zero messages);
+    * process all `<messages>` (transform each to one, multiple or zero messages / load to final storage);
     * write transformation result message(s) to `W-STDOUT`, if any;
     * write `EOP` to `W-STDOUT`;
     * repeat.

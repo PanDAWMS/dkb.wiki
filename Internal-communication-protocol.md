@@ -25,8 +25,8 @@ This page provides specification of the internal communication protocol, develop
       * can be sent by: `W`;
       * usage: placed to `W-STDOUT` after `EOP` or previous `BNC` to request one more message for batch processing from `S`;
     * `GET` (get-new-data):
-      * can be sent by: `S`;
-      * usage: 
+      * can be sent by: `S` (E-stage);
+      * usage: placed to `W-STDIN` to trigger `W`'s operation execution.
 1. `S` and `W` processes communication scenario depends on the stage's type (E-, T- or L-).
 
 ##  E-stage scenario (plain)
@@ -102,12 +102,13 @@ NOTE: *L-stage produces empty transformation result.*
       OR
 
       while number of sent messages is less than `BATCH_SIZE`: __(**)__:
-      * IF there are `<messages>` to be sent:
+      * IF there are `<messages>` to be processed:
         * write `<message>` to `W-STDIN`;
       * ELSE:
         * write `EOB`;
       * repeat;
-    * write `EOB` to `W-STDIN`; __(**)__
+    * IF there are `<messages>` to be processed:
+      * write `EOB` to `W-STDIN`; __(**)__
     * until `EOP` is at `W-STDOUT`:
       * read `<message>` from `W-STDOUT`;
       * pass `<message>` downstream (to the next stage);
@@ -115,11 +116,11 @@ NOTE: *L-stage produces empty transformation result.*
     * repeat.
 
 1. `W`:
-    * until number of read messages is greater then (or equal to) the `BATCH_SIZE` OR `EOB` is at `W-STDIN` __(*)__  
+    * until number of read messages is greater then (or equal to) `BATCH_SIZE` OR `EOB` is at `W-STDIN` __(*)__  
 
       OR
 
-      until `EOB` is at `STDIN`: __(**)__
+      until `EOB` is at `W-STDIN`: __(**)__
         * read `<message>` from `W-STDIN`;
         * write `BNC` to `W-STDOUT`; __(*)__
         * repeat;

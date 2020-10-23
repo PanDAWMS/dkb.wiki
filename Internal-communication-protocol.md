@@ -23,10 +23,7 @@ This page provides specification of the internal communication protocol, develop
       * usage: placed to `W-STDIN` after last message in a group to indicate end the group, passed to `W` for batch processing;
     * `BNC` (batch-not-complete):
       * can be sent by: `W`;
-      * usage: placed to `W-STDOUT` after `EOP` or previous `BNC` to request one more message for batch processing from `S`;
-    * `GET` (get-new-data):
-      * can be sent by: `S` (E-stage);
-      * usage: placed to `W-STDIN` to trigger `W`'s operation execution.
+      * usage: placed to `W-STDOUT` after `EOP` or previous `BNC` to request one more message for batch processing from `S`.
 1. `S` and `W` processes communication scenario depends on the stage's type (E-, T- or L-).
 
 ##  E-stage scenario (plain)
@@ -47,7 +44,7 @@ This page provides specification of the internal communication protocol, develop
 ## E-stage scenario (cyclic)
 
 1. `S`:
-    * send `GET` marker to (already running) `W` (write to `W-STDIN`) __(*)__
+    * send empty `<message>` to (already running) `W` (write to `W-STDIN`) __(*)__
 
       OR
 
@@ -59,7 +56,7 @@ This page provides specification of the internal communication protocol, develop
     * repeat.
   
 1. `W`:
-    * read `GET` marker from `W-STDIN` __(*)__
+    * read empty `<message>` from `W-STDIN` __(*)__
 
       OR
 

@@ -28,7 +28,7 @@ This page provides specification of the internal communication protocol, develop
       * can be sent by: `W`;
       * usage: placed to `W-STDOUT` after `EOP` or previous `BNC` to request one more message for batch processing from `S`;
       * default value: `0x11` (ASCII `DC1` (device control one) character).
-1. `S` and `W` processes communication scenario depends on the stage's type (E-, T- or L-).
+1. `S` and `W` processes communication scenario depends on the stage's type (E-, T- or L-) and stage's configuration (which is passed by `S` to `W` at start time via `W`'s run instructions).
 
 ##  E-stage scenario (plain)
 

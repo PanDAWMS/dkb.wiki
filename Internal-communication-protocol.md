@@ -10,7 +10,7 @@ This page provides specification of the internal communication protocol, develop
     * `<message>` -- raw data (message content), ending with `EOP` (end-of-process) marker;
     * `<batch>` -- group of messages ending with `EOB` (end-of-batch) marker.
 1. The `<message>` content format and encode/decode rules are not defined by  the protocol and to be coordinated at the application level.
-1. All the `<marker>`s have default values, which can be altered by `S` and passed to the `W`'s as a part of its run instruction.
+1. All the `<marker>`s have default values, which can be altered by `S` and passed to the `W` as a part of its run instruction.
 1. List of `<marker>`s:
     * `EOM` (end-of-message):
       * can be sent by: `S`, `W`;

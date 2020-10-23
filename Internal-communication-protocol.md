@@ -32,6 +32,8 @@ This page provides specification of the internal communication protocol, develop
 
 ##  E-stage scenario (plain)
 
+![S-W interaction: E-stage (plain)](https://user-images.githubusercontent.com/10220547/97003242-d5451a80-1543-11eb-8af5-32d02b071669.png)
+
 1. `S`:
     * execute `W`'s run instruction;
     * until `W-STDOUT` is open:
@@ -46,6 +48,8 @@ This page provides specification of the internal communication protocol, develop
     * close `W-STDOUT` (exit).
 
 ## E-stage scenario (cyclic)
+
+![S-W interaction: E-stage (cyclic)](https://user-images.githubusercontent.com/10220547/97004131-3d483080-1545-11eb-95f7-c528878c7683.png)
 
 1. `S`:
     * send empty `<message>` to (already running) `W` (write to `W-STDIN`) __(*)__
@@ -78,6 +82,8 @@ __(**)__ Offset managed at `S`'es side.
 
 NOTE: *L-stage produces empty transformation result.*
 
+![S-W interaction: T-, L-stage (single message)](https://user-images.githubusercontent.com/10220547/97003991-03772a00-1545-11eb-8a4b-5119f5410585.png)
+
 1. `S`:
     * send `<message>` to (already running) `W` (write to `W-STDIN`);
     * until `EOP` is at `W-STDOUT`:
@@ -95,6 +101,10 @@ NOTE: *L-stage produces empty transformation result.*
 ## T- and L-stage scenario (batch processing)
 
 NOTE: *L-stage produces empty transformation result.*
+
+
+![S-W interaction: T-, L-stage (batch)](https://user-images.githubusercontent.com/10220547/97006861-23105180-1549-11eb-9271-6502d2a28e4c.png)
+
 
 1. `S`:
     * send `<message>` to (already running) `W` (write to `W-STDIN`);

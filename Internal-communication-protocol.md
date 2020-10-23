@@ -4,7 +4,7 @@ This page provides specification of the internal communication protocol, develop
 
 1. The protocol is used for inter-process communication.
 1. The protocol purpose is data transfer and data flow control between two processes: stage supervisor (`S`) and worker (`W`).
-1. Connection between `S` and `W` is established by `S` executing `W`'s [[run instructions|ETL: glossary#worker-run-instructions]] thruough the `W`'s process standard input (`W-STDIN`) and output streams (`W-STDOUT`).
+1. Connection between `S` and `W` is established by `S` executing `W`'s [[run instructions|ETL: glossary#worker-run-instructions]] through the `W`'s process standard input (`W-STDIN`) and output streams (`W-STDOUT`).
 1. Protocol elements are:
     * `<marker>` -- ASCII symbol, never encountered in the transferred data;
     * `<message>` -- raw data (message content), ending with `EOP` (end-of-process) marker;

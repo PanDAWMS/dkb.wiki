@@ -15,15 +15,19 @@ This page provides specification of the internal communication protocol, develop
     * `EOM` (end-of-message):
       * can be sent by: `S`, `W`;
       * usage: placed to the stream after the raw data (message content) to indicate the end of the message content;
+      * default value: `0x0A` (ASCII `NL` (new  line) character);
     * `EOP` (end-of-process):
       * can be sent by: `W`;
       * usage: placed to `W-STDOUT` after the last message of the `W`'s operation execution result (or by its own , if no messages produced) to indicate that requested operation on data is finished and `W` is ready for the next command;
+      * default value: `0x00` (ASCII `NUL` character);
     * `EOB` (end-of-batch):
       * can be sent by: `S`;
       * usage: placed to `W-STDIN` after last message in a group to indicate end the group, passed to `W` for batch processing;
+      * default value: `0x17` (ASCII `ETB` (end of transaction block) character);
     * `BNC` (batch-not-complete):
       * can be sent by: `W`;
-      * usage: placed to `W-STDOUT` after `EOP` or previous `BNC` to request one more message for batch processing from `S`.
+      * usage: placed to `W-STDOUT` after `EOP` or previous `BNC` to request one more message for batch processing from `S`;
+      * default value: `0x11` (ASCII `DC1` (device control one) character).
 1. `S` and `W` processes communication scenario depends on the stage's type (E-, T- or L-).
 
 ##  E-stage scenario (plain)

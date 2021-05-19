@@ -236,7 +236,7 @@ NOTE: <code>took_storage_ms</code> field is not missed here, it's not provided y
 
 '''Method name''': /campaign/stat
 
-'''URL''': http://api.atlas-dkb.cern.ch:5080/campaign/stat?pretty&htag=htag=returnofrpvllreprocessingdata16&step_type=ctag_format&events_src=task
+'''URL''': http://api.atlas-dkb.cern.ch:5080/campaign/stat?pretty&htag=returnofrpvllreprocessingdata16&step_type=ctag_format&events_src=task
 
 '''URL (demo nested)''': http://api.atlas-dkb.cern.ch:5080/nested/campaign/stat?pretty&htag=returnofrpvllreprocessingdata16&step_type=ctag_format&events_src=task
 
